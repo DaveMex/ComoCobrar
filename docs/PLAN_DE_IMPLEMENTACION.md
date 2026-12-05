@@ -34,10 +34,10 @@ gantt
 
 ### Sprint 1: Cimientos, Tokens y Arquitectura Base
 
-- [ ] Inicializar proyecto Next.js 16 (App Router) con TypeScript estricto y Tailwind CSS v4.
-- [ ] Configurar tokens *Swiss Precision Minimal* (`#e73f11`, `#0D1117`, `#16A34A`, `#F8FAFC`, `#CBD5E1`) y tipografía `Geist` + `Geist Mono` (`tabular-nums`).
-- [ ] Construir `Header` con branding respaldado **«ComoCobrar.com by Xiknal»**, navegación clara a Calculadoras, Kit WhatsApp y Guías, y `Footer` con enlaces a `CotizaGratis.com`, `Xiknal.com` y `/terminos-y-privacidad`.
-- [ ] Configurar cabeceras de seguridad HTTP en `next.config.ts` (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP).
+- [x] Inicializar proyecto Next.js 16 (App Router) con TypeScript estricto y Tailwind CSS v4.
+- [x] Configurar tokens *Swiss Precision Minimal* (`#e73f11`, `#0D1117`, `#16A34A`, `#F8FAFC`, `#CBD5E1`) y tipografía `Geist` + `Geist Mono` (`tabular-nums`).
+- [x] Construir `Header` con branding respaldado **«ComoCobrar.com by Xiknal»**, navegación clara a Calculadoras, Kit WhatsApp y Guías, y `Footer` con enlaces a `CotizaGratis.com`, `Xiknal.com` y `/terminos-y-privacidad`.
+- [x] Configurar cabeceras de seguridad HTTP en `next.config.ts` (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP).
 
 ### Sprint 2: Motor Matemático México y Calculadoras (Pilar A)
 
