@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsc tests/calculators.test.ts --outDir /tmp/comocobrar-test --module nodenext --moduleResolution nodenext --target es2022 --rewriteRelativeImportExtensions --skipLibCheck --esModuleInterop && node --test /tmp/comocobrar-test/tests/calculators.test.js"
   },
   "dependencies": {
     "@oddbird/popover-polyfill": "^0.7.0",

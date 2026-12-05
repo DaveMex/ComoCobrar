@@ -41,11 +41,11 @@ gantt
 
 ### Sprint 2: Motor Matemático México y Calculadoras (Pilar A)
 
-- [ ] Implementar y probar con tests unitarios `src/lib/calculators/freelanceRate.ts`, `mxTax.ts`, `gatewayFees.ts` y `usdCollection.ts` (redondeo bancario exacto y fórmulas Gross-Up verificadas).
-- [ ] Construir `/calculadoras/tarifa-freelance` (tarifa hora/día/proyecto con rango sugerido).
-- [ ] Construir `/calculadoras/impuestos-resico-retenciones` (RESICO `1.25%` / PFAE `10%`, IVA `16%`/`8%`/`0%`, retención `2/3` IVA `10.6667%` y cálculo inverso).
-- [ ] Construir `/calculadoras/comisiones-pasarelas` (SPEI `0%` vs Stripe, Mercado Pago, PayPal y Clip, modo absorber vs trasladar al cliente y ahorro anual).
-- [ ] Construir `/calculadoras/cobrar-en-dolares` (USD a MXN, comisiones y exportación tasa `0%` IVA).
+- [x] Implementar y probar con tests unitarios `src/lib/calculators/freelanceRate.ts`, `mxTax.ts`, `gatewayFees.ts` y `usdCollection.ts` (redondeo bancario exacto y fórmulas Gross-Up verificadas).
+- [x] Construir `/calculadoras/tarifa-freelance` (tarifa hora/día/proyecto con rango sugerido).
+- [x] Construir `/calculadoras/impuestos-resico-retenciones` (RESICO `1.25%` / PFAE `10%`, IVA `16%`/`8%`/`0%`, retención `2/3` IVA `10.6667%` y cálculo inverso).
+- [x] Construir `/calculadoras/comisiones-pasarelas` (SPEI `0%` vs Stripe, Mercado Pago, PayPal y Clip, modo absorber vs trasladar al cliente y ahorro anual).
+- [x] Construir `/calculadoras/cobrar-en-dolares` (USD a MXN, comisiones y exportación tasa `0%` IVA).
 
 ### Sprint 3: Kit Anti-Incomodidad WhatsApp (Pilar B)
 

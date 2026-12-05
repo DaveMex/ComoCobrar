@@ -108,17 +108,22 @@ export function Header() {
           </button>
 
           <ul id="site-menu" ref={menuRef} className="site-menu" popover="auto">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={closeMenuIfOpen}
-                  className="block rounded-md px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#0D1117] md:py-1.5"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === "/#calculadoras" && pathname.startsWith("/calculadoras");
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={closeMenuIfOpen}
+                    className="block rounded-md px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#0D1117] aria-[current=page]:font-semibold aria-[current=page]:text-[#0D1117] aria-[current=page]:underline aria-[current=page]:decoration-[#e73f11] aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4 md:py-1.5"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
 
             <li className="md:ml-1">
               <a

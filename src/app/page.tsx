@@ -17,34 +17,38 @@ import { buildCotizaGratisUrl, buildXiknalUrl, getHandoffMode } from "@/lib/ecos
 const CALCULATORS = [
   {
     id: "tarifa-freelance",
+    href: "/calculadoras/tarifa-freelance",
     title: "Tarifa Freelance (Hora y Proyecto)",
     description:
       "Calcula cuánto cobrar por hora, día o proyecto cubriendo gastos fijos, horas facturables reales y margen.",
-    badge: "En construcción — Sprint 2",
+    badge: "Disponible",
     icon: Calculator,
   },
   {
     id: "impuestos-resico",
+    href: "/calculadoras/impuestos-resico-retenciones",
     title: "Impuestos México: RESICO / PFAE y Retenciones",
     description:
       "Convierte de subtotal a neto depositado en banco o calcula inverso (Gross-Up) con IVA 16% y retenciones ISR/IVA.",
-    badge: "En construcción — Sprint 2",
+    badge: "Disponible",
     icon: Receipt,
   },
   {
     id: "comisiones-pasarelas",
+    href: "/calculadoras/comisiones-pasarelas",
     title: "Comparador de Pasarelas vs SPEI 0%",
     description:
       "Compara comisiones reales más IVA de Stripe, Mercado Pago, PayPal y Clip frente a transferencia SPEI directa.",
-    badge: "En construcción — Sprint 2",
+    badge: "Disponible",
     icon: CreditCard,
   },
   {
     id: "cobrar-dolares",
+    href: "/calculadoras/cobrar-en-dolares",
     title: "Cobrar en Dólares desde México",
     description:
       "Estima tu neto real en MXN considerando spread cambiario, comisiones de Wise/PayPal/SWIFT y exportación 0% IVA.",
-    badge: "En construcción — Sprint 2",
+    badge: "Disponible",
     icon: DollarSign,
   },
 ] as const;
@@ -197,23 +201,30 @@ export default function HomePage() {
           {CALCULATORS.map((calc) => {
             const Icon = calc.icon;
             return (
-              <article
+              <Link
                 key={calc.id}
-                className="flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-6 transition-colors hover:border-[#0D1117]"
+                href={calc.href}
+                className="group flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-6 transition-colors hover:border-[#0D1117]"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#CBD5E1] bg-[#F1F5F9] text-[#0D1117]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <span className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#475569]">
+                    <span className="rounded-md border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-1 font-mono text-[11px] font-bold text-[#15803D]">
                       {calc.badge}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-[#0D1117]">{calc.title}</h3>
+                  <h3 className="text-lg font-semibold text-[#0D1117] group-hover:text-[#e73f11]">
+                    {calc.title}
+                  </h3>
                   <p className="text-sm leading-relaxed text-[#475569]">{calc.description}</p>
                 </div>
-              </article>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0D1117] group-hover:text-[#e73f11]">
+                  <span>Abrir calculadora</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
             );
           })}
         </div>
