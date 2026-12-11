@@ -1,20 +1,20 @@
 # Notas de Integración y Arquitectura del Ecosistema — ComoCobrar.com
 
 > **Documento previo al PRD** | **Fecha:** Diciembre 2026  
-> **Estado de referencia:** `xiknal.com` en prelanzamiento con *waitlist* (`https://www.xiknal.com/?waitlist=true`); `cotizagratis.com` en producción en modo `NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist`.
+> **Estado de referencia:** `comocobrar.com` en producción sobre Vercel (`xiknal/como-cobrar`) con 4 calculadoras México y Bóveda CoDi `0%` vía Pey.mx; `xiknal.com` en prelanzamiento con *waitlist* (`https://www.xiknal.com/?waitlist=true`); `cotizagratis.com` en producción en modo `NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist`.
 
 ---
 
 ## 1. Enfoque Acordado y Alcance
 
 - **Posicionamiento:** Enfoque **híbrido** orientado a adquisición orgánica (Top-of-Funnel / PLG) bajo la arquitectura de marca respaldada **«by Xiknal»**:
-  1. **Hub SEO Programático (*"Cómo cobrar [X]"*):** guías prácticas por oficio/servicio y por escenario de cobro en México, con herramienta interactiva incrustada *above the fold*.
-  2. **Calculadoras de Pricing, Impuestos y Comisiones (MX):** tarifa por hora/proyecto, cálculo bruto ↔ neto con IVA 16% y retenciones RESICO (`1.25%` ISR + `10.6667%` 2/3 IVA) / PFAE (`10%` ISR + `10.6667%` 2/3 IVA), cobro en USD desde México y comparador de comisiones (PayPal, Stripe, Mercado Pago vs. **SPEI 0% comisión**).
-  3. **Kit Anti-Incomodidad para Cobrar por WhatsApp:** generador de mensajes por escenario/tono (anticipo, entrega y saldo, recordatorios escalonados, pausa de servicio) y generador de **ficha visual de cobro** (tarjeta descargable/compartible con concepto, monto, fecha límite y CLABE/banco) **sin intermediar ni procesar pagos**.
+  1. **Calculadoras de Pricing, Impuestos y Comisiones (MX — Implementadas):** tarifa por hora/proyecto, cálculo bruto ↔ neto con IVA 16% y retenciones RESICO (`1.25%` ISR + `10.6667%` 2/3 IVA) / PFAE (`10%` ISR + `10.6667%` 2/3 IVA), cobro en USD desde México y comparador de comisiones (PayPal, Stripe, Mercado Pago, Clip vs. **SPEI 0% comisión**).
+  2. **Bóveda de Entregables con Cobro CoDi `0%` vía Pey.mx (Implementada en `/nuevo`, `/p/[slug]`, `/demo`):** permite proteger un archivo o URL oculta y desbloquearlo al instante al confirmarse el pago por CoDi sin registro previo ni comisiones de tarjeta.
+  3. **Kit Anti-Incomodidad WhatsApp y Hub SEO Programático (*"Cómo cobrar [X]"*) (En roadmap):** generador de mensajes por escenario/tono, ficha visual PNG en navegador y guías prácticas sincronizadas con `CotizaGratis.com`.
 - **Restricciones estrictas (cero canibalización):**
-  - **100% sin login ni cuentas de usuario** (operación *Local-First* en navegador).
+  - **Sin cuentas ni login en ComoCobrar.com** (calculadoras 100% *Local-First*; bóveda puntual CoDi sin registro).
   - **Sin generador de cotizaciones PDF** (se deriva a `cotizagratis.com`).
-  - **Sin contratos digitales, pasarelas de cobro ni timbrado CFDI** (se deriva a `xiknal.com`).
+  - **Sin contratos digitales SHA-256, pasarelas de tarjeta ni timbrado CFDI** (se deriva a `xiknal.com`).
 - **Alcance geográfico:**
   - **Fase 1 (MVP):** 100% México (RESICO, PFAE, retenciones ISR/IVA, SPEI, CFDI 4.0).
   - **Fase 2:** Expansión progresiva a Hispanoamérica (monedas, impuestos y terminología local, alineada con la Fase 5 de Xiknal y Fase 3 de CotizaGratis).
@@ -25,7 +25,7 @@
 
 | Propiedad | Etapa del Funnel | Pregunta que Resuelve | Límite de Responsabilidad |
 | :--- | :--- | :--- | :--- |
-| **`comocobrar.com`** | **TOFU** (Descubrimiento y claridad) | *"¿Cuánto y cómo debo cobrar?"* | Educa, calcula precios/impuestos/comisiones y quita la fricción de pedir el pago por WhatsApp. No cotiza ni procesa dinero. |
+| **`comocobrar.com`** | **TOFU + Cobro puntual CoDi** | *"¿Cuánto cobrar, cómo pido el pago o cómo cobro un entregable por CoDi `0%`?"* | Calcula precios/impuestos/comisiones, protege entregables contra pago CoDi (`pey.mx`) sin registro y prepara mensajes/guías. No genera cotizaciones PDF ni contratos/CFDI. |
 | **`cotizagratis.com`** | **MOFU** (Acción inmediata) | *"Ya sé cuánto cobrar, necesito mandar una cotización PDF ya."* | Genera cotizaciones PDF vectoriales sin registro en < 90s. Delega calculadoras fiscales/de tarifa a `comocobrar.com`. |
 | **`xiknal.com` / `app.xiknal.com`** | **Core OS** (Cierre, cobro y retención) | *"Quiero enviar propuesta interactiva, firmar contrato, cobrar por SPEI/tarjeta y timbrar CFDI 4.0."* | Ciclo completo con identidad SSO (`.xiknal.com`), firma electrónica SHA-256, cobros y facturación SAT. |
 | **`scrapista.com` / `revisa.lat`** | **Outbound B2B** (Prospección) | *"¿A qué negocios locales puedo venderles mis servicios?"* | Prospección geoespacial y auditorías web que alimentan prospectos a Xiknal vía `api.xiknal.com`. |
@@ -81,7 +81,7 @@ Alineación 1:1 con `CotizaGratis/src/data/templates.ts` para crear enlaces bidi
 
 ### 3.5 Identidad Visual Compartida (*Endorsed Brand "by Xiknal"* / *Swiss Precision Minimal*)
 
-- **Paleta base:** Naranja institucional `#e73f11` (`--color-xiknal-accent`), carbón `#0D1117` / `#0f172a`, verde suizo SPEI `#16A34A` / `#059669`, lienzo `#F8FAFC` / `#FFFFFF`, bordes estructurales `#CBD5E1`.
+- **Paleta base y diferenciación de marca:** Isotipo **verde Xiknal `#16A34A`** en **ComoCobrar.com** para diferenciarse del isotipo naranja `#e73f11` usado en **CotizaGratis.com**; naranja institucional `#e73f11` en CTAs hacia Xiknal, carbón `#0D1117` / `#0f172a`, verde suizo `#16A34A` / `#059669` para ahorros SPEI/CoDi `0%`, lienzo `#F8FAFC` / `#FFFFFF` y bordes estructurales `#CBD5E1`.
 - **Tipografía:** Sans limpia (`Geist` / `Inter` / `Outfit`) para UI y editorial, combinada con monoespaciada (`Geist Mono` / tabular-nums) para cifras, tasas, retenciones y CLABE.
 - **Header / Footer:** Descriptor visible **"by Xiknal"** (mismo patrón visual de `CotizaGratis`) y enlace recíproco entre `ComoCobrar.com`, `CotizaGratis.com` y `Xiknal.com`.
 

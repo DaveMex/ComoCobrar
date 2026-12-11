@@ -8,18 +8,24 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsc tests/calculators.test.ts --outDir /tmp/comocobrar-test --module nodenext --moduleResolution nodenext --target es2022 --rewriteRelativeImportExtensions --skipLibCheck --esModuleInterop && node --test /tmp/comocobrar-test/tests/calculators.test.js"
+    "db:init": "node scripts/init-db.mjs",
+    "test": "tsc tests/calculators.test.ts tests/vault-pey.test.ts --outDir /tmp/comocobrar-test --module nodenext --moduleResolution nodenext --target es2022 --rewriteRelativeImportExtensions --skipLibCheck --esModuleInterop && node --test /tmp/comocobrar-test/tests/*.test.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@oddbird/popover-polyfill": "^0.7.0",
+    "@vercel/blob": "^2.9.0",
     "lucide-react": "^1.66.0",
     "next": "16.5.0",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "standardwebhooks": "^1.4.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

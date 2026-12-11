@@ -8,8 +8,9 @@ import { XiknalIcon } from "./XiknalIcon";
 import { buildCotizaGratisUrl, buildXiknalUrl, getHandoffMode } from "@/lib/ecosystem";
 
 const NAV_ITEMS = [
+  { href: "/nuevo", label: "Bóveda CoDi" },
+  { href: "/demo", label: "Demo $1" },
   { href: "/#calculadoras", label: "Calculadoras" },
-  { href: "/#kit-whatsapp", label: "Kit WhatsApp" },
   { href: "/#guias", label: "Guías" },
 ] as const;
 
@@ -88,7 +89,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#F1F5F9] px-2.5 py-1 text-xs font-medium text-[#475569] transition-colors hover:border-[#0D1117] hover:text-[#0D1117]"
           >
-            <XiknalIcon size={13} color="#e73f11" decorative />
+            <XiknalIcon size={13} color="#16A34A" decorative />
             <span>by</span>
             <strong className="font-semibold text-[#0D1117]">Xiknal</strong>
             <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
@@ -110,7 +111,9 @@ export function Header() {
           <ul id="site-menu" ref={menuRef} className="site-menu" popover="auto">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/#calculadoras" && pathname.startsWith("/calculadoras");
+                (item.href === "/nuevo" && pathname === "/nuevo") ||
+                (item.href === "/demo" && pathname === "/demo") ||
+                (item.href === "/#calculadoras" && pathname.startsWith("/calculadoras"));
               return (
                 <li key={item.href}>
                   <Link

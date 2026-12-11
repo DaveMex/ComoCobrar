@@ -1,36 +1,44 @@
 # ComoCobrar.com
 
-> **Calculadoras fiscales, tarifas, kit de cobro por WhatsApp y guías prácticas para cobrar bien en México y Latinoamérica.**  
+> **Calculadoras fiscales, bóveda de entregables con cobro CoDi `0%` vía Pey.mx, kit de cobro y guías prácticas para cobrar bien en México y Latinoamérica.**  
 > *Una herramienta gratuita de la familia [Xiknal.com](https://www.xiknal.com) (by Xiknal).*
 
-[![Status](https://img.shields.io/badge/Status-Planificaci%C3%B3n%20%2F%20PRD%20Listo-blue.svg)](#)
+[![Live](https://img.shields.io/badge/Live-comocobrar.com-16A34A.svg)](https://comocobrar.com)
 [![Target](https://img.shields.io/badge/Target-M%C3%A9xico%20%7C%20LatAm-success.svg)](#)
-[![Architecture](https://img.shields.io/badge/Architecture-Local--First%20%7C%20Zero--PII-lightgrey.svg)](#)
+[![Architecture](https://img.shields.io/badge/Architecture-Local--First%20%2B%20B%C3%B3veda%20CoDi%200%25-0D1117.svg)](#)
 
 ---
 
 ## Visión y Rol en la Familia Xiknal
 
-**ComoCobrar.com** es la propiedad *Top-of-Funnel* (TOFU) del ecosistema **Xiknal**, diseñada para resolver sin registro y en menos de 30 segundos las dudas previas y posteriores a una cotización:
+**ComoCobrar.com** es la propiedad *Top-of-Funnel* (TOFU) del ecosistema **Xiknal**, diseñada para resolver sin registro y en menos de 30 segundos qué monto cobrar, cómo absorber o trasladar retenciones y cómo entregar o cobrar un trabajo al instante con **CoDi `0%` comisión**:
 
-- **ComoCobrar.com (*¿Cuánto y cómo cobrar?*):** Calcula tarifas, impuestos en México (RESICO, PFAE, IVA y retenciones), comisiones de pasarelas vs. SPEI `0%`, y quita la incomodidad de cobrar por WhatsApp con mensajes y fichas visuales PNG.
+- **ComoCobrar.com (*¿Cuánto y cómo cobrar?*):** Calculadoras fiscales/tarifas *Local-First* + **Bóveda de Entregables con Cobro CoDi (`pey.mx`)** (`/nuevo`, `/p/[slug]`, `/demo`) sin registro previo + futuro Kit WhatsApp y Hub SEO.
 - **CotizaGratis.com (*Ya sé cuánto cobrar*):** Convierte el monto calculado en una cotización PDF vectorial en menos de 90 segundos, sin solapamiento funcional.
-- **Xiknal.com (*Quiero cerrar y cobrar en serio*):** Sistema operativo integral con propuestas interactivas, contratos digitales SHA-256, cobros SPEI/tarjeta y timbrado CFDI 4.0 automático.
+- **Xiknal.com (*Quiero cerrar y cobrar en serio*):** Sistema operativo integral con propuestas interactivas, contratos digitales SHA-256, conciliación SPEI/tarjeta y timbrado CFDI 4.0 automático.
 
 ---
 
-## Pilares del MVP (Fase 1 México)
+## Capacidades Implementadas y Roadmap (Fase 1 México)
 
-1. **Calculadoras de Pricing, Impuestos y Comisiones:**
-   - Tarifa Freelance (por hora, día y proyecto).
-   - Calculadora Fiscal México Bruto ↔ Neto (RESICO `1.25%` ISR, PFAE `10%` ISR, IVA `16%`/`8%`/`0%`, retención `2/3` IVA y Gross-Up).
-   - Comparador de Comisiones (SPEI `0%` vs. Stripe, Mercado Pago, PayPal y Clip).
-   - Calculadora de Cobro en Dólares (USD a MXN y exportación de servicios tasa `0%` IVA).
-2. **Kit Anti-Incomodidad para Cobrar por WhatsApp:**
-   - Generador de mensajes de cobro y seguimiento (`6` escenarios × `3` tonos) para WhatsApp y correo.
-   - Generador de Ficha Visual de Cobro en PNG (Canvas 2D en navegador, sin subir la CLABE a ningún servidor).
-3. **Hub SEO Programático (`/como-cobrar/[slug]`):**
-   - `12` guías iniciales (`6` por oficio sincronizadas 1:1 con `CotizaGratis.com` + `6` situacionales en México) con herramienta interactiva incrustada *above the fold*.
+1. **Calculadoras de Pricing, Impuestos y Comisiones (`Local-First` — Implementadas):**
+   - [`/calculadoras/tarifa-freelance`](https://comocobrar.com/calculadoras/tarifa-freelance): Tarifa por hora, día y proyecto con rango sugerido.
+   - [`/calculadoras/impuestos-resico-retenciones`](https://comocobrar.com/calculadoras/impuestos-resico-retenciones): Cálculo Bruto ↔ Neto y *Gross-Up* México (RESICO `1.25%` ISR, PFAE `10%` ISR, IVA `16%`/`8%`/`0%`, retención `2/3` IVA).
+   - [`/calculadoras/comisiones-pasarelas`](https://comocobrar.com/calculadoras/comisiones-pasarelas): Comparador SPEI/CoDi `0%` vs. Stripe, Mercado Pago, PayPal y Clip + ahorro anual.
+   - [`/calculadoras/cobrar-en-dolares`](https://comocobrar.com/calculadoras/cobrar-en-dolares): Cobro en USD a MXN con tasa `0%` IVA por exportación de servicios (Art. 29 LIVA).
+2. **Bóveda de Entregables con Cobro CoDi `0%` vía Pey.mx (`Hackathon pey.build` — Implementada):**
+   - [`/nuevo`](https://comocobrar.com/nuevo): Crea un cobro con o sin entregable (archivo en almacenamiento privado con vista previa con marca de agua o URL oculta) sin crear cuenta.
+   - [`/p/[slug]`](https://comocobrar.com/p/[slug]): Bóveda pública para el cliente con desglose fiscal transparente, generación de QR CoDi o envío de notificación Push CoDi vía **Pey.mx**, verificación criptográfica por webhook (*Standard Webhooks*) y desbloqueo automático del archivo o enlace tras confirmarse el pago.
+   - [`/demo`](https://comocobrar.com/demo): Demo interactivo de `$1.00 MXN` con entregable de muestra y reinicio rápido para pruebas reales en producción.
+3. **Siguientes Sprints (En Roadmap):**
+   - **Kit Anti-Incomodidad WhatsApp (Sprint 3):** Generador de mensajes (`6` escenarios × `3` tonos) y Ficha Visual PNG en Canvas 2D.
+   - **Hub SEO Programático `/como-cobrar/[slug]` (Sprint 5):** `12` guías iniciales sincronizadas con `CotizaGratis.com` + slots AdSense UX-Safe.
+
+---
+
+## Identidad Visual de Marca
+
+- **Diferenciación en la familia Xiknal:** El isotipo de **ComoCobrar.com** utiliza el verde institucional de Xiknal (**`#16A34A`**) para distinguirse visualmente de **CotizaGratis.com**, que utiliza el naranja **`#e73f11`**. Se mantienen las superficies limpias (`#F8FAFC` / `#FFFFFF`), carbón `#0D1117`, bordes `#CBD5E1` y tipografía `Geist` / `Geist Mono` (`tabular-nums`).
 
 ---
 
@@ -38,42 +46,93 @@
 
 ```text
 ComoCobrar/
-├── .editorconfig                         # Reglas de formato de editor (UTF-8, LF, 2 espacios)
-├── .env.example                          # Plantilla de variables de entorno (waitlist/direct)
-├── .gitattributes
-├── .gitignore                            # Exclusiones Next.js / Node / env / IDE / OS
-├── .markdownlint.json                    # Reglas de estilo Markdown alineadas con Xiknal
+├── db/
+│   └── schema.sql                        # Esquema Neon Postgres (charges, webhook_events)
+├── docs/                                 # Documentación técnica, PRD y notas del ecosistema
+│   ├── ARQUITECTURA_TECNICA.md           # Arquitectura híbrida (Local-First + Bóveda CoDi)
+│   ├── ComoCobrar_2.md                   # Propuesta de pivote para Hackathon pey.build
+│   ├── ESTRATEGIA_SEO.md                 # Árbol de URLs, 12 guías iniciales y Schema.org
+│   ├── MODELO_DE_DATOS.md                # Contratos TS, fórmulas MX y esquema PostgreSQL
+│   ├── NOTAS_INTEGRACION_ECOSISTEMA.md   # Contratos cruzados con Xiknal y CotizaGratis
+│   ├── PLAN_DE_IMPLEMENTACION.md         # Roadmap por sprints y Definition of Done
+│   └── borrador-rutas-iniciales.md       # Borrador original de las rutas estratégicas
+├── public/
+│   ├── icon-xiknal.svg                   # Isotipo oficial de ComoCobrar en verde (#16A34A)
+│   └── icon-xiknal-white.svg             # Variante blanca para botones oscuros/naranjas
+├── scripts/
+│   └── init-db.mjs                       # Inicializador idempotente del esquema en Neon
+├── src/
+│   ├── app/
+│   │   ├── api/charges/                  # Creación, pago CoDi QR/Push, status, preview y descarga
+│   │   ├── api/demo/reset/               # Reinicio del cobro demo $1.00 MXN
+│   │   ├── api/webhooks/pey/             # Receptor Standard Webhooks de Pey.mx
+│   │   ├── calculadoras/                 # 4 calculadoras Local-First para México
+│   │   ├── demo/                         # Lanzador del demo CoDi $1.00 MXN
+│   │   ├── nuevo/                        # Creador de bóveda de cobro CoDi
+│   │   ├── p/[slug]/                     # Página pública de pago y desbloqueo de entregable
+│   │   └── terminos-y-privacidad/        # Aviso legal y privacidad LFPDPPP
+│   ├── components/
+│   │   ├── calculators/                  # Componentes interactivos de calculadoras y CTA bar
+│   │   ├── vault/                        # Formularios y vista cliente de Bóveda CoDi
+│   │   ├── Footer.tsx
+│   │   ├── Header.tsx
+│   │   └── XiknalIcon.tsx                # Isotipo SVG React (default #16A34A)
+│   └── lib/
+│       ├── calculators/                  # Motor matemático MX (tarifa, RESICO/PFAE, pasarelas, USD)
+│       ├── db.ts                         # Cliente Neon Serverless y consultas transaccionales
+│       ├── ecosystem.ts                  # Builders UTM y pre-llenado hacia Xiknal y CotizaGratis
+│       ├── pey-parser.ts                 # Parser y sanitización de conceptos/webhooks Pey.mx
+│       ├── pey.ts                        # Cliente Pey.mx CoDi y verificación Standard Webhooks
+│       ├── vault-types.ts                # Contratos y sanitización de vista pública
+│       ├── vault.ts                      # Slugs, validaciones y helpers de almacenamiento Blob
+│       └── watermark.ts                  # Generación de vista previa protegida con marca de agua
+├── tests/
+│   ├── calculators.test.ts               # Pruebas unitarias del motor matemático MX
+│   └── vault-pey.test.ts                 # Pruebas de parsing/sanitización CoDi y Pey.mx
+├── .env.example                          # Plantilla de variables de entorno
 ├── PRD ComoCobrar.md                     # Documento maestro de Requisitos de Producto
-├── README.md                             # Este archivo
-└── docs/                                 # Documentación técnica y de planificación
-    ├── ARQUITECTURA_TECNICA.md           # Arquitectura Zero-Backend, Canvas 2D y seguridad
-    ├── ESTRATEGIA_SEO.md                 # Árbol de URLs, 12 guías iniciales y Schema.org
-    ├── MODELO_DE_DATOS.md                # Contratos TS, fórmulas MX y builders de URLs
-    ├── NOTAS_INTEGRACION_ECOSISTEMA.md   # Contratos cruzados con Xiknal y CotizaGratis
-    ├── PLAN_DE_IMPLEMENTACION.md         # Roadmap de 5 sprints y Definition of Done
-    └── borrador-rutas-iniciales.md       # Borrador original de las 5 rutas estratégicas
+└── README.md                             # Este archivo
 ```
 
 ---
 
-## Stack Tecnológico Objetivo y Configuración
+## Stack Tecnológico y Setup Local
 
-- **Framework:** Next.js 16 (App Router, SSG) / React 19 / TypeScript estricto
-- **Estilos:** Tailwind CSS v4 + tokens *Swiss Precision Minimal* (`#e73f11`, `#0D1117`, `#16A34A`, `#F8FAFC`, `#CBD5E1`)
-- **Persistencia:** 100% *Local-First* en navegador (`localStorage` opcional con borrado explícito)
-- **Variables de entorno:** Copia `.env.example` a `.env.local` al iniciar la fase de código (`NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist` por defecto mientras Xiknal permanezca en acceso anticipado).
+- **Framework:** Next.js `16.5.0` (App Router, SSG + Route Handlers) / React `19.3.1` / TypeScript estricto
+- **Estilos:** Tailwind CSS v4 + tokens *Swiss Precision Minimal* (`#16A34A`, `#0D1117`, `#e73f11`, `#F8FAFC`, `#CBD5E1`)
+- **Base de datos y archivos (Bóveda CoDi):** Neon Postgres (`@neondatabase/serverless`) + Vercel Blob Private Store (`@vercel/blob`)
+- **Pagos CoDi:** API de **Pey.mx** + `standardwebhooks` + `qrcode`
+
+### Comandos principales
+
+```bash
+# 1. Configurar .env.local a partir de .env.example (DATABASE_URL, BLOB_READ_WRITE_TOKEN, PEY_*)
+cp .env.example .env.local
+
+# 2. Inicializar tablas e índices en Neon Postgres
+npm run db:init
+
+# 3. Ejecutar pruebas unitarias, typecheck y linter
+npm test
+npm run typecheck
+npm run lint
+
+# 4. Desarrollo local y build de producción
+npm run dev
+npm run build
+```
 
 ---
 
 ## Documentación del Proyecto
 
-1. [PRD ComoCobrar.md](PRD%20ComoCobrar.md) — Documento maestro de producto y alcance MVP.
+1. [PRD ComoCobrar.md](PRD%20ComoCobrar.md) — Documento maestro de producto y alcance.
 2. [docs/NOTAS_INTEGRACION_ECOSISTEMA.md](docs/NOTAS_INTEGRACION_ECOSISTEMA.md) — Fronteras y contratos vigentes con `Xiknal` y `CotizaGratis`.
-3. [docs/ARQUITECTURA_TECNICA.md](docs/ARQUITECTURA_TECNICA.md) — Diseño Zero-Backend, Canvas PNG, cabeceras HTTP y rendimiento.
-4. [docs/MODELO_DE_DATOS.md](docs/MODELO_DE_DATOS.md) — Tipos TypeScript, casos de prueba fiscales MX y fórmula Gross-Up.
+3. [docs/ARQUITECTURA_TECNICA.md](docs/ARQUITECTURA_TECNICA.md) — Diseño híbrido (*Local-First* + Bóveda CoDi Serverless), seguridad y rendimiento.
+4. [docs/MODELO_DE_DATOS.md](docs/MODELO_DE_DATOS.md) — Contratos TypeScript, fórmulas MX y esquema PostgreSQL.
 5. [docs/ESTRATEGIA_SEO.md](docs/ESTRATEGIA_SEO.md) — Matriz de guías pSEO, reglas anti-canibalización y JSON-LD.
-6. [docs/PLAN_DE_IMPLEMENTACION.md](docs/PLAN_DE_IMPLEMENTACION.md) — Sprints detallados y criterios de aceptación.
-7. [docs/borrador-rutas-iniciales.md](docs/borrador-rutas-iniciales.md) — Exploración inicial de rutas estratégicas.
+6. [docs/PLAN_DE_IMPLEMENTACION.md](docs/PLAN_DE_IMPLEMENTACION.md) — Sprints completados y pendientes.
+7. [docs/ComoCobrar_2.md](docs/ComoCobrar_2.md) — Propuesta estratégica de la Bóveda CoDi para el hackathon `pey.build`.
 
 ---
 

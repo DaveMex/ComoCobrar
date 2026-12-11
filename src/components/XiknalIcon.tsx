@@ -12,7 +12,7 @@ interface XiknalIconProps {
  */
 export function XiknalIcon({
   size = 16,
-  color = "#e73f11",
+  color = "#16A34A",
   className = "",
   decorative = true,
 }: XiknalIconProps) {

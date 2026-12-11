@@ -61,7 +61,7 @@ export function EcosystemCtaBar({
       <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#fed7aa] bg-[#fff7ed] p-5 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#c9340c]">
-            <XiknalIcon size={13} color="#e73f11" decorative />
+            <XiknalIcon size={13} color="#16A34A" decorative />
             <span>
               {handoffMode === "direct" ? "Cierre completo con Xiknal" : "Xiknal • Acceso Anticipado"}
             </span>

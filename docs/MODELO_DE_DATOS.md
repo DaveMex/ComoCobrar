@@ -274,3 +274,19 @@ export interface XiknalAttributionParams {
 
 - **Salida hacia CotizaGratis:** `https://cotizagratis.com/?concepto=...&monto=...&moneda=MXN&iva=1&regimen=resico&utm_source=comocobrar` (o `/plantilla/<plantillaSlug>?utm_source=comocobrar`).
 - **Salida hacia Xiknal (modo `waitlist`):** `https://www.xiknal.com/?waitlist=true&utm_source=comocobrar&utm_medium=...&utm_campaign=waitlist_early_access&trigger_id=...`.
+
+---
+
+## 6. Esquema PostgreSQL y Contratos de la Bóveda CoDi (`db/schema.sql`, `src/lib/vault-types.ts`)
+
+Para los cobros puntuales con entregable protegido en Neon Postgres (`npm run db:init`):
+
+### 6.1 Tablas en `db/schema.sql`
+
+- **`public.charges`:** Registra cada cobro identificado por `slug` único, `manage_token`, `amount_mxn`, `tax_breakdown` (`jsonb`), `delivery_type` (`'file' | 'url'`), `storage_path`, `preview_storage_path`, `target_url`, estado (`'pending' | 'awaiting_payment' | 'paid' | 'expired'`), metadatos de Pey (`pey_charge_id`, `pey_transaction_id`, `pey_num_ref`, `pey_payment_method` `'qr' | 'push'`, `pey_qr_data`, `pey_qr_image`, `pey_expires_at`, `paid_at`) y bandera `is_demo`.
+- **`public.webhook_events`:** Almacena eventos verificados de `POST /api/webhooks/pey` con llave única `provider_event_id` para garantizar procesamiento idempotente (`ON CONFLICT (provider_event_id) DO NOTHING`).
+
+### 6.2 Contratos TypeScript y Vista Pública Segura (`src/lib/vault-types.ts`, `src/lib/pey-parser.ts`)
+
+- `toPublicChargeView(row: ChargeRow): PublicChargeView` filtra campos sensibles antes de enviar JSON al navegador: **nunca expone `storage_path`, `target_url` ni `manage_token`**, y oculta `pey_transaction_id` mientras `status !== 'paid'`.
+- `parsePeyPaymentWebhook(rawPayload)` normaliza los eventos `codi.qr.payment_received` / `codi.pn.payment_received` y `sanitizeCodiConcept(text)` limpia acentos/caracteres especiales respetando el límite de `40` caracteres de CoDi.

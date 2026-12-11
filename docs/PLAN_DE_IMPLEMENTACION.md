@@ -1,6 +1,6 @@
 # Plan de Implementación y Roadmap de Sprints — ComoCobrar.com
 
-> **Plan de ejecución técnica y desglose de tareas para la fase de construcción del MVP (Fase 1 México).**  
+> **Plan de ejecución técnica y desglose de tareas para la fase de construcción y despliegue (Fase 1 México + Bóveda CoDi Hackathon `pey.build`).**  
 > *Ecosistema Xiknal — Diciembre 2026*
 
 ---
@@ -9,23 +9,26 @@
 
 ```mermaid
 gantt
-    title Roadmap de Construcción - ComoCobrar.com MVP
+    title Roadmap de Construcción - ComoCobrar.com
     dateFormat  YYYY-MM-DD
     section Sprint 1: Cimientos
-    Scaffolding Next.js & Design System Xiknal :s1, 2026-12-07, 3d
-    Layout Base, Header & Navegación          :s2, after s1, 2d
+    Scaffolding Next.js 16.5 & Design System Xiknal :done, s1, 2026-12-05, 1d
+    Layout Base, Header, Footer & Seguridad          :done, s2, after s1, 1d
     section Sprint 2: Motor y Calculadoras
-    Motor Matemático MX + Pruebas Unitarias   :s3, after s2, 4d
-    4 Calculadoras Interactivas (Pilar A)     :s4, after s3, 4d
+    Motor Matemático MX + Pruebas Unitarias          :done, s3, after s2, 1d
+    4 Calculadoras Interactivas (Pilar A)            :done, s4, after s3, 1d
+    section Sprint 2.5: Bóveda CoDi (Hackathon pey.build)
+    Esquema Neon + Blob Privado + API Pey.mx         :done, s4b, 2026-12-11, 1d
+    UI /nuevo, /p/[slug], /demo & Dominio Live       :done, s4c, after s4b, 1d
     section Sprint 3: Kit WhatsApp
-    Generador de Mensajes (18+ plantillas)    :s5, after s4, 3d
-    Ficha Visual PNG Canvas 2D + Web Share    :s6, after s5, 3d
+    Generador de Mensajes (18+ plantillas)           :s5, after s4c, 3d
+    Ficha Visual PNG Canvas 2D + Web Share           :s6, after s5, 3d
     section Sprint 4: Puentes y Monetización
-    Prefill CotizaGratis & Triggers Xiknal    :s7, after s6, 3d
-    Slots AdSense UX-Safe & Consent Mode      :s8, after s7, 2d
-    section Sprint 5: Hub pSEO y Lanzamiento
-    12 Guías SSG + Schema.org + Sitemap       :s9, after s8, 4d
-    Auditoría CWV/A11y/Seguridad & Vercel     :s10, after s9, 2d
+    Prefill CotizaGratis & Triggers Xiknal           :s7, after s6, 3d
+    Slots AdSense UX-Safe & Consent Mode             :s8, after s7, 2d
+    section Sprint 5: Hub pSEO y Escala
+    12 Guías SSG + Schema.org + Sitemap              :s9, after s8, 4d
+    Auditoría CWV/A11y Continua                      :s10, after s9, 2d
 ```
 
 ---
@@ -34,9 +37,10 @@ gantt
 
 ### Sprint 1: Cimientos, Tokens y Arquitectura Base
 
-- [x] Inicializar proyecto Next.js 16 (App Router) con TypeScript estricto y Tailwind CSS v4.
+- [x] Inicializar proyecto Next.js (actualizado a `16.5.0` App Router) con TypeScript estricto y Tailwind CSS v4.
 - [x] Configurar tokens *Swiss Precision Minimal* (`#e73f11`, `#0D1117`, `#16A34A`, `#F8FAFC`, `#CBD5E1`) y tipografía `Geist` + `Geist Mono` (`tabular-nums`).
-- [x] Construir `Header` con branding respaldado **«ComoCobrar.com by Xiknal»**, navegación clara a Calculadoras, Kit WhatsApp y Guías, y `Footer` con enlaces a `CotizaGratis.com`, `Xiknal.com` y `/terminos-y-privacidad`.
+- [x] Diferenciar visualmente el isotipo de **ComoCobrar.com** en verde Xiknal (**`#16A34A`**) frente al naranja de `CotizaGratis.com` (`#e73f11`).
+- [x] Construir `Header` con branding respaldado **«ComoCobrar.com by Xiknal»**, navegación clara y `Footer` con enlaces a `CotizaGratis.com`, `Xiknal.com` y `/terminos-y-privacidad`.
 - [x] Configurar cabeceras de seguridad HTTP en `next.config.ts` (HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP).
 
 ### Sprint 2: Motor Matemático México y Calculadoras (Pilar A)
@@ -47,6 +51,15 @@ gantt
 - [x] Construir `/calculadoras/comisiones-pasarelas` (SPEI `0%` vs Stripe, Mercado Pago, PayPal y Clip, modo absorber vs trasladar al cliente y ahorro anual).
 - [x] Construir `/calculadoras/cobrar-en-dolares` (USD a MXN, comisiones y exportación tasa `0%` IVA).
 
+### Sprint 2.5: Bóveda de Entregables Protegidos con CoDi `0%` (Hackathon `pey.build`)
+
+- [x] Provisionar base de datos **Neon Postgres** en Vercel (`db/schema.sql` con tablas `public.charges` y `public.webhook_events`, inicializable vía `npm run db:init`) y **Vercel Blob Private Store** (`comocobrar-vault`).
+- [x] Implementar integración completa con **Pey.mx** (`src/lib/pey.ts` y `src/lib/pey-parser.ts`) para generación de QR CoDi, envío de Push CoDi a celular y verificación criptográfica con `standardwebhooks`.
+- [x] Construir rutas de API (`/api/charges`, `/api/charges/[slug]/pay`, `/api/charges/[slug]/status`, `/api/charges/[slug]/preview`, `/api/charges/[slug]/download`, `/api/webhooks/pey`, `/api/demo/reset`).
+- [x] Construir generador de vista previa con marca de agua (`src/lib/watermark.ts`) para proteger imágenes antes del pago sin exponer `storage_path` ni `target_url` al cliente.
+- [x] Construir rutas UI `/nuevo`, `/p/[slug]` y `/demo` (`$1.00 MXN` en vivo) + puente opcional desde calculadoras hacia `/nuevo?monto=...&concepto=...`.
+- [x] Conectar dominio propio `comocobrar.com` / `www.comocobrar.com` en Vercel con SSL válido, registrar webhook en `pey.mx` y verificar pruebas unitarias (`tests/calculators.test.ts` + `tests/vault-pey.test.ts`).
+
 ### Sprint 3: Kit Anti-Incomodidad WhatsApp (Pilar B)
 
 - [ ] Construir `/herramientas/mensajes-cobro-whatsapp` con 6 escenarios × 3 tonos (`18` plantillas base editables), copiar en 1 clic, copiar para correo y apertura directa en `wa.me`.
@@ -54,23 +67,23 @@ gantt
 
 ### Sprint 4: Puentes del Ecosistema y Monetización UX-Safe
 
-- [ ] Implementar `buildCotizaGratisPrefillUrl` (sin PII) en calculadoras y guías de oficio.
-- [ ] Implementar `buildXiknalHandoffUrl` con lectura de `NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist|direct`, UTMs completos (`utm_source=comocobrar`, `trigger_id`, `regime`) y tarjetas de triggers contextuales (ahorro SPEI, retenciones CFDI 4.0, anticipos con contrato).
+- [x] Implementar `buildCotizaGratisUrl` y `buildXiknalUrl` con lectura de `NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist|direct` y UTMs completos (`utm_source=comocobrar`, `trigger_id`).
+- [ ] Ampliar `buildCotizaGratisUrl` con pre-llenado sin PII (`concepto`, `monto`, `moneda`, `iva`, `regimen`) coordinado con `QuoteContext.tsx` de `CotizaGratis`.
 - [ ] Crear componente de slot reservado para Google AdSense (`min-height` fijo para `CLS = 0`) ubicado únicamente debajo del bloque de resultado y CTA nativo.
-- [ ] Implementar página `/terminos-y-privacidad` con aviso LFPDPPP, nota Zero-PII y disclaimer fiscal/legal orientativo.
+- [x] Implementar página `/terminos-y-privacidad` con aviso LFPDPPP, nota Zero-PII y disclaimer fiscal/legal orientativo.
 
-### Sprint 5: Hub SEO Programático (`/como-cobrar/[slug]`) y Despliegue
+### Sprint 5: Hub SEO Programático (`/como-cobrar/[slug]`) y Escala
 
 - [ ] Definir catálogo tipado para las **12 guías iniciales** (6 oficios sincronizados 1:1 con `CotizaGratis` + 6 guías situacionales MX, incluyendo `/como-cobrar/por-spei-sin-comisiones`).
 - [ ] Generar rutas estáticas SSG con herramienta incrustada *above the fold* y datos estructurados JSON-LD (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`).
 - [ ] Configurar `src/app/sitemap.ts`, `src/app/robots.ts` e imagen Open Graph dinámica.
-- [ ] Ejecutar auditoría Lighthouse (Desktop 100 / Móvil >= 95, `CLS = 0`, Accesibilidad 100) y desplegar en Vercel con variables de `.env.example`.
+- [ ] Ejecutar auditoría Lighthouse (Desktop 100 / Móvil >= 95, `CLS = 0`, Accesibilidad 100) sobre `https://comocobrar.com`.
 
 ---
 
 ## 3. Criterios de Aceptación (Definition of Done)
 
 1. **Exactitud matemática:** Los casos de prueba de RESICO (`$10,000 -> $10,408.33`), PFAE (`$10,000 -> $9,533.33`) y Gross-Up de Stripe (`$10,000 neto -> $10,439.43`) pasan al centavo.
-2. **Privacidad verificada:** Ninguna herramienta envía nombres, montos o CLABEs a servidores propios ni de terceros (salvo apertura explícita del usuario hacia `wa.me`, `cotizagratis.com` sin PII o `xiknal.com`).
-3. **Time-to-Value:** Un usuario puede calcular un cobro, copiar un mensaje de WhatsApp o descargar su ficha PNG en menos de 30 segundos sin registro.
-4. **Integración limpia:** Los enlaces de `comocobrar.com` aterrizan correctamente en `https://www.xiknal.com/?waitlist=true` y `https://cotizagratis.com/` con sus UTMs intactos.
+2. **Privacidad y seguridad de Bóveda CoDi:** Las calculadoras no transmiten PII ni CLABEs; la Bóveda CoDi jamás expone `storage_path`, `target_url` ni `manage_token` antes de que el webhook firmado de Pey.mx confirme el pago en PostgreSQL (`status = 'paid'`).
+3. **Time-to-Value:** Un usuario puede calcular un cobro o crear una Bóveda CoDi en `/nuevo` y compartir su liga `/p/[slug]` en menos de 30 segundos sin registro.
+4. **Integración limpia:** Los enlaces hacia `xiknal.com` y `cotizagratis.com` conservan atribución UTM y el dominio productivo responde con HTTPS válido en `https://comocobrar.com`.

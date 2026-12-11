@@ -75,7 +75,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-semibold text-[#e73f11] transition-colors hover:text-[#c9340c]"
               >
-                <XiknalIcon size={14} color="#e73f11" decorative />
+                <XiknalIcon size={14} color="#16A34A" decorative />
                 <span>Xiknal.com — Contratos, SPEI 0% y CFDI 4.0</span>
                 <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
               </a>

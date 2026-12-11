@@ -7,30 +7,32 @@
 
 ## 1. Visión General del Sistema
 
-**ComoCobrar.com** opera bajo un modelo **Zero-Backend / Local-First** para todas sus calculadoras, generadores y guías SEO: cero base de datos de usuarios, costo de infraestructura cercano a `$0` para tráfico orgánico masivo y respuesta instantánea en navegador.
+**ComoCobrar.com** opera bajo una **arquitectura híbrida**:
+
+1. **Calculadoras y futuro Kit WhatsApp (`Local-First / Zero-PII`):** Cero persistencia en servidor de datos financieros o CLABEs, respuesta instantánea en navegador y costo cercano a `$0` para tráfico orgánico masivo.
+2. **Bóveda de Entregables con Cobro CoDi (`Serverless Transaccional`):** Route Handlers de Next.js sobre Vercel conectados a **Neon Postgres** (`@neondatabase/serverless`), **Vercel Blob Private Store** (`@vercel/blob`) y la API de **Pey.mx** con verificación criptográfica de webhooks (*Standard Webhooks*).
 
 ```mermaid
 graph TD
-    User([Usuario / Freelancer]) -->|Acceso Web / Mobile-First| CDN[Edge CDN / Vercel]
+    User([Usuario / Freelancer]) -->|Calculadoras / Guías| CDN[Edge CDN / Vercel]
     CDN -->|SSG HTML/CSS/JS| Browser[Navegador del Cliente]
 
     subgraph "Runtime en Navegador (Zero-PII en Servidor)"
-        UI[Calculadoras / Kit WhatsApp / Guías pSEO]
+        UI[4 Calculadoras MX / Futuro Kit WhatsApp]
         CalcEngine[Motor Matemático MX: Tarifas, RESICO, Pasarelas, USD]
-        WaEngine[Motor de Plantillas WhatsApp / Correo]
-        CanvasEngine[Generador PNG en Canvas 2D 2x]
-        LocalPrefs[(localStorage opcional - Borrable)]
-
         UI <--> CalcEngine
-        UI <--> WaEngine
-        UI --> CanvasEngine
-        UI <--> LocalPrefs
     end
 
-    CanvasEngine -->|Descarga / Web Share API| PNG[Ficha Visual de Cobro PNG]
-    WaEngine -->|Deep Link wa.me| WhatsApp[WhatsApp]
+    subgraph "Bóveda CoDi 0% (Serverless en Vercel)"
+        VaultUI[/nuevo • /p/slug • /demo] --> API[Route Handlers /api/charges/* & /api/demo/reset]
+        API --> Neon[(Neon Postgres: charges & webhook_events)]
+        API --> Blob[(Vercel Blob Private Store + Watermark Preview)]
+        API -->|QR / Push CoDi| Pey[Pey.mx CoDi API]
+        Pey -->|POST /api/webhooks/pey firmado| API
+    end
 
-    UI -->|Prefill sin PII vía Query Params| CotizaGratis[CotizaGratis.com]
+    UI -->|Monto + Concepto| VaultUI
+    UI -->|Handoff| CotizaGratis[CotizaGratis.com]
     UI -->|Waitlist / Handoff con UTMs| Xiknal[Xiknal.com]
 ```
 
@@ -40,8 +42,11 @@ graph TD
 
 |Capa|Tecnología|Justificación Técnica|
 |---|---|---|
-|**Framework Base**|**Next.js 16 (App Router) + React 19 + TypeScript estricto**|Generación estática (SSG) para el hub pSEO `/como-cobrar/[slug]`, metadatos dinámicos, `sitemap.ts` y tipado estricto en cálculos fiscales.|
-|**Diseño y Estilos**|**Tailwind CSS v4 + Tokens Swiss Precision Minimal (`by Xiknal`)**|Consistencia visual con `Xiknal` y `CotizaGratis`, superficies limpias (`#F8FAFC`/`#FFFFFF`), bordes `#CBD5E1`, acento `#e73f11` y cifras `tabular-nums`.|
+|**Framework Base**|**Next.js `16.5.0` (App Router) + React `19.3.1` + TypeScript estricto**|Generación estática (SSG) para calculadoras/guías y Route Handlers dinámicos para Bóveda CoDi y webhooks.|
+|**Diseño y Estilos**|**Tailwind CSS v4 + Tokens Swiss Precision Minimal (`by Xiknal`)**|Consistencia visual con `Xiknal` y `CotizaGratis`, superficies limpias (`#F8FAFC`/`#FFFFFF`), bordes `#CBD5E1`, isotipo verde **`#16A34A`**, acento `#e73f11` en CTAs Xiknal y cifras `tabular-nums`.|
+|**Base de Datos (Bóveda CoDi)**|**Neon Postgres (`@neondatabase/serverless`)**|Almacena estado de cobros (`public.charges`) y registro idempotente de webhooks (`public.webhook_events`).|
+|**Almacenamiento Privado**|**Vercel Blob (`@vercel/blob`, store `private`)**|Resguarda entregables privados y vistas previas con marca de agua sin exponer URLs directas al navegador.|
+|**Pagos CoDi y Seguridad Webhook**|**Pey.mx API + `standardwebhooks` + `qrcode`**|Genera QR / Push CoDi sin comisiones y valida firmas criptográficas en `POST /api/webhooks/pey`.|
 |**Iconografía**|**Lucide React**|Consistencia con ambos repositorios hermanos y bundle ligero mediante tree-shaking.|
 |**Motor Matemático**|**Funciones puras TypeScript (`src/lib/calculators/*`)**|Cero dependencias externas pesadas, determinismo total y pruebas unitarias directas.|
 |**Generación de Ficha PNG**|**Canvas 2D nativo del navegador (2x HiDPI)**|Renderizado instantáneo offline, cero costo de Puppeteer/serverless y la CLABE nunca toca la red.|
@@ -77,11 +82,20 @@ Para evitar el envío de datos bancarios a APIs de generación de imágenes:
 ### 5.1 Interruptor de Entorno `waitlist` vs `direct`
 
 ```env
+NEXT_PUBLIC_SITE_URL=https://comocobrar.com
 NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist
 NEXT_PUBLIC_XIKNAL_WAITLIST_URL=https://www.xiknal.com/?waitlist=true
 NEXT_PUBLIC_XIKNAL_API_URL=https://api.xiknal.com
 NEXT_PUBLIC_XIKNAL_APP_URL=https://app.xiknal.com
 NEXT_PUBLIC_COTIZAGRATIS_URL=https://cotizagratis.com
+
+# Bóveda CoDi (Server-Side Only — Vercel / .env.local)
+DATABASE_URL=postgresql://...
+BLOB_READ_WRITE_TOKEN=vercel_blob_rw_...
+PEY_API_URL=https://api.pey.mx
+PEY_API_KEY=...
+PEY_WEBHOOK_SECRET=whsec_...
+PEY_BANK_ACCOUNT_ID=
 ```
 
 - **`waitlist` (default):** Todos los triggers hacia Xiknal construyen URLs hacia `NEXT_PUBLIC_XIKNAL_WAITLIST_URL` agregando `utm_source=comocobrar`, `utm_medium`, `utm_campaign=waitlist_early_access`, `trigger_id` y opcionalmente `regime=626|612|605`.

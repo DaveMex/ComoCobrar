@@ -7,7 +7,9 @@ import {
   DollarSign,
   ExternalLink,
   FileImage,
+  Lock,
   MessageSquareText,
+  QrCode,
   Receipt,
   Sparkles,
 } from "lucide-react";
@@ -130,33 +132,40 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-2 rounded-md border border-[#CBD5E1] bg-white px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#0D1117]">
               <span className="h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
-              MÉXICO // 100% GRATIS Y SIN REGISTRO
+              MÉXICO // BÓVEDA CODI 0% COMISIÓN + CALCULADORAS
             </span>
 
             <h1 className="text-3xl font-bold tracking-tight text-[#0D1117] sm:text-5xl sm:leading-[1.1]">
-              Calcula cuánto cobrar y pide tu pago sin incomodidad.
+              Cobra tus entregables vía CoDi y libéralos al instante al recibir el pago.
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
-              Herramientas prácticas y gratuitas para freelancers, consultores y prestadores de
-              servicios en México: tarifas, retenciones RESICO/PFAE, comisiones SPEI y mensajes
-              profesionales para WhatsApp.
+              Sube tu archivo o enlace privado, calcula el monto con RESICO/IVA, envía una liga
+              limpia por WhatsApp y deja que el webhook CoDi (API de Pey) desbloquee la entrega sin
+              comisiones de tarjeta ni capturas de SPEI.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                href="/#calculadoras"
-                className="inline-flex items-center gap-2 rounded-md bg-[#0D1117] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e293b]"
+                href="/nuevo"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#e73f11] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#c9340c]"
               >
-                <Calculator className="h-4 w-4" aria-hidden="true" />
-                <span>Ver calculadoras</span>
+                <Lock className="h-4 w-4" aria-hidden="true" />
+                <span>Crear entrega protegida</span>
               </Link>
               <Link
-                href="/#kit-whatsapp"
-                className="inline-flex items-center gap-2 rounded-md border border-[#CBD5E1] bg-white px-5 py-2.5 text-sm font-semibold text-[#0D1117] transition-colors hover:border-[#0D1117] hover:bg-[#F1F5F9]"
+                href="/demo"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-[#0D1117] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e293b]"
               >
-                <MessageSquareText className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
-                <span>Kit WhatsApp</span>
+                <QrCode className="h-4 w-4" aria-hidden="true" />
+                <span>Probar demo real ($1 MXN)</span>
+              </Link>
+              <Link
+                href="/#calculadoras"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0D1117] transition-colors hover:border-[#0D1117] hover:bg-[#F1F5F9]"
+              >
+                <Calculator className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
+                <span>Calculadoras MX</span>
               </Link>
             </div>
 

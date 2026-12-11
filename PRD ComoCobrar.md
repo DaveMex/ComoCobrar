@@ -6,7 +6,7 @@
 |**Ecosistema / Relación**|Herramienta gratuita *Top-of-Funnel* (TOFU / Lead Magnet PLG) de la familia **Xiknal**|
 |**Mercado Inicial**|México (Fase 1) → Hispanoamérica (Fase 2)|
 |**Modelo de Negocio**|Híbrido: Monetización por tráfico (Google AdSense UX-Safe) + Derivación PLG hacia **CotizaGratis.com** y **Xiknal.com**|
-|**Plataforma**|Web App *Mobile-First* / SSG sin registro obligatorio (*Local-First*)|
+|**Plataforma**|Web App *Mobile-First* / Next.js `16.5.0` App Router (*Local-First* para calculadoras + Serverless transaccional para Bóveda CoDi sin cuentas)|
 
 ---
 
@@ -20,7 +20,7 @@ Mientras que **CotizaGratis.com** resuelve la creación inmediata de una cotizac
 
 |Propiedad|Etapa del Funnel|Pregunta que Resuelve|Límite de Responsabilidad|
 |---|---|---|---|
-|**`comocobrar.com`**|**TOFU** (Descubrimiento y claridad)|*"¿Cuánto debo cobrar y cómo pido el pago?"*|Calculadoras de tarifas/impuestos/comisiones, kit de mensajes/ficha visual WhatsApp y guías SEO *"Cómo cobrar [X]"*. No genera PDFs de cotización ni procesa dinero.|
+|**`comocobrar.com`**|**TOFU + Entrega Inmediata** (Descubrimiento, claridad y cobro puntual)|*"¿Cuánto debo cobrar y cómo cobro o entrego un archivo sin perder comisiones?"*|Calculadoras de tarifas/impuestos/comisiones, Bóveda de Entregables con cobro CoDi `0%` vía `pey.mx` (`/nuevo`, `/p/[slug]`, `/demo`) sin registro, kit WhatsApp y guías SEO. No genera PDFs de cotización, ni administra cuentas, contratos SHA-256 o CFDI 4.0.|
 |**`cotizagratis.com`**|**MOFU** (Acción transaccional inmediata)|*"Ya sé cuánto cobrar, necesito mandar una cotización PDF ya."* |Generador local-first de cotizaciones PDF en menos de 90s. Delega las calculadoras fiscales y de tarifas a `comocobrar.com`.|
 |**`xiknal.com` / `app.xiknal.com`**|**Core OS** (Cierre, cobro y retención)|*"Quiero propuesta interactiva, firma legal, cobro SPEI 0% / tarjeta y factura CFDI 4.0."* |Núcleo operativo con SSO (`.xiknal.com`), contratos SHA-256, pagos multi-canal y timbrado SAT automático.|
 |**`scrapista.com` / `revisa.lat`**|**Outbound B2B** (Prospección)|*"¿A qué negocios locales puedo venderles mis servicios?"*|Prospección geoespacial y auditorías web que envían prospectos a Xiknal vía `api.xiknal.com`.|
@@ -87,7 +87,8 @@ Los slugs iniciales del Hub SEO de ComoCobrar se sincronizan exactamente con `Co
 ### Puente D: Identidad Visual Respaldada (*Endorsed Brand "by Xiknal"*)
 
 - **Header y Footer:** Descriptor visible **"by Xiknal"** (mismo patrón visual de `CotizaGratis.com`) con enlace recíproco entre `ComoCobrar.com`, `CotizaGratis.com` y `Xiknal.com`.
-- **Lenguaje visual (*Swiss Precision Minimal*):** Superficies `#F8FAFC` / `#FFFFFF`, bordes `#CBD5E1`, carbón `#0D1117` / `#0f172a`, naranja institucional `#e73f11` para CTAs hacia Xiknal, verde suizo `#16A34A` / `#059669` para ahorros SPEI `0%` y tipografía monoespaciada (`tabular-nums`) para toda cifra monetaria, tasa y CLABE.
+- **Diferenciación del Isotipo:** Para distinguir claramente las herramientas gratuitas de la familia, **ComoCobrar.com** utiliza el isotipo de Xiknal en **verde suizo `#16A34A`** (`icon-xiknal.svg` / `XiknalIcon`), mientras que **CotizaGratis.com** conserva el naranja `#e73f11`.
+- **Lenguaje visual (*Swiss Precision Minimal*):** Superficies `#F8FAFC` / `#FFFFFF`, bordes `#CBD5E1`, carbón `#0D1117` / `#0f172a`, verde suizo `#16A34A` / `#059669` para marca, ahorros SPEI/CoDi `0%` y desbloqueos pagados, naranja `#e73f11` para CTAs hacia Xiknal y tipografía monoespaciada (`tabular-nums`) para toda cifra monetaria, tasa y CLABE.
 
 ---
 
@@ -154,6 +155,20 @@ Lanzamiento inicial con **12 guías prácticas hiper-específicas** (estructura 
    - `/como-cobrar/factura-vencida-sin-perder-cliente`
    - `/como-cobrar/un-pagare-en-mexico`
 
+### 5.4 Pilar D — Bóveda de Entregables Protegidos con Cobro CoDi `0%` (`pey.mx` / Hackathon `pey.build`)
+
+Extensión práctica que permite pasar del cálculo al cobro puntual en **CoDi (`0%` comisión)** sin crear cuenta ni pasarelas de tarjeta:
+
+1. **Creador sin registro (`/nuevo`):**
+   - El freelancer define concepto, creador, monto en MXN (validando tope recomendado CoDi de `$8,000.00 MXN`), desglose fiscal opcional RESICO/PFAE heredado desde las calculadoras (`/calculadoras/impuestos-resico-retenciones`, `/calculadoras/tarifa-freelance`), y adjunta un **archivo entregable** (imagen, PDF, ZIP u oficina almacenado en **Vercel Blob Private Store**) o una **URL oculta** (Figma, Drive, Notion, repositorio).
+   - Si el entregable es imagen, se genera automáticamente en servidor una **vista previa con marca de agua** (`src/lib/watermark.ts`) para proteger el trabajo antes del pago.
+2. **Bóveda Pública de Pago y Desbloqueo (`/p/[slug]`):**
+   - Muestra resumen del proyecto, total a pagar, desglose fiscal si aplica y vista previa protegida. El cliente elige **QR CoDi** (escaneo desde app bancaria) o **Push CoDi** (notificación directa al celular mediante `PEY_API_KEY`).
+   - Los cobros se confirman vía webhook firmado con *Standard Webhooks* (`POST /api/webhooks/pey`) registrado con idempotencia en **Neon Postgres** (`public.webhook_events`) y actualización automática del estado en vivo.
+   - Hasta que `status = 'paid'`, el backend nunca expone `storage_path`, `target_url` ni `manage_token`; una vez pagado, habilita descarga directa segura (`/api/charges/[slug]/download`) o redirección al enlace oculto + puente hacia **Xiknal** para timbrar CFDI 4.0.
+3. **Demo Interactivo en Vivo (`/demo`):**
+   - Crea y reinicia cobros reales de **`$1.00 MXN`** con entregable de muestra (`/api/demo/reset`) para probar el flujo completo de CoDi en producción.
+
 ---
 
 ## 6. Exclusiones Explícitas (Qué NO Construye ComoCobrar.com)
@@ -161,10 +176,10 @@ Lanzamiento inicial con **12 guías prácticas hiper-específicas** (estructura 
 Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de la familia Xiknal, quedan **fuera de alcance**:
 
 - Generador de cotizaciones o presupuestos en PDF (vive en **`cotizagratis.com`**).
-- Cuentas de usuario, autenticación, contraseñas o paneles privados en servidor.
+- Cuentas de usuario, autenticación, contraseñas o paneles privados multi-cliente en servidor.
 - CRM, tablero Kanban o seguimiento automatizado de cartera vencida (pertenece a **`xiknal.com`**).
 - Generación o firma de contratos digitales vinculantes (pertenece a **`xiknal.com`**).
-- Integración de pasarelas de pago para cobrar a terceros, links de pago hospedados o conciliación bancaria.
+- Procesamiento de tarjetas de crédito/débito, suscripciones o conciliación bancaria multi-canal; `ComoCobrar.com` solo habilita links puntuales **CoDi `0%`** mediante **Pey.mx** para desbloquear un entregable sin cuenta.
 - Timbrado fiscal CFDI o validación directa ante el SAT (pertenece a **`xiknal.com`**).
 
 ---
@@ -181,7 +196,9 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
 
 ## 8. Privacidad, Cumplimiento LFPDPPP y Aviso Legal
 
-1. **Zero-PII en Servidores:** `ComoCobrar.com` no transmite ni almacena nombres de clientes, conceptos, montos ni números de CLABE en servidores propios. Cualquier persistencia de conveniencia (ej. recordar el nombre comercial o banco del usuario en su propio dispositivo) vive exclusivamente en `localStorage` con un botón visible de **"Limpiar datos locales"**.
+1. **Separación de Privacidad (*Zero-PII* en calculadoras vs. almacenamiento mínimo en Bóveda CoDi):**
+   - **Calculadoras y futuro Kit WhatsApp:** 100% *Local-First* en navegador; no transmiten ni almacenan nombres de clientes, montos ni CLABEs en servidor. Cualquier persistencia de conveniencia vive en `localStorage` con borrado explícito.
+   - **Bóveda CoDi (`/nuevo`, `/p/[slug]`):** Únicamente persiste en **Neon Postgres** y **Vercel Blob Private Store** los metadatos mínimos del cobro y el entregable protegido; nunca expone `storage_path`, `target_url` ni `manage_token` antes de confirmarse el pago por webhook firmado.
 2. **Transparencia Orientativa:** Todas las calculadoras muestran la fecha/año de tasas de referencia y aclaran que los cálculos fiscales (RESICO, PFAE, IVA, retenciones) y guías sobre pagarés son **informativos/orientativos** y no sustituyen asesoría contable o legal personalizada.
 3. **Consentimiento y Cookies:** Compatibilidad con Google Consent Mode v2 para bloques de AdSense y página `/terminos-y-privacidad` obligatoria desde el lanzamiento.
 
@@ -201,14 +218,16 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
 
 ## 10. Roadmap de Lanzamiento (Fases)
 
-1. **Fase 1 — MVP México (Semanas 1 a 4):**
-   - Setup Next.js App Router + Design System *Swiss Precision Minimal* (`by Xiknal`).
-   - Motor matemático fiscal y de tarifas México con pruebas unitarias verificadas.
-   - Lanzamiento de las 4 calculadoras del Pilar A + 2 herramientas del Pilar B (Mensajes WhatsApp y Ficha Visual PNG en Canvas).
-   - Puentes hacia `CotizaGratis.com` (prefill sin PII) y `Xiknal.com` (`NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist`).
-2. **Fase 2 — Escala pSEO y Monetización (Semanas 5 a 8):**
-   - Publicación de las 12 guías iniciales `/como-cobrar/[slug]` con Schema.org (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`) y expansión progresiva a 30+ guías.
-   - Activación de Google AdSense UX-Safe con slots reservados (`CLS = 0`).
-   - Cierre de cross-linking en repositorios hermanos (`CotizaGratis` leyendo query params de pre-llenado y `Xiknal` preservando UTMs + link SPEI en footer).
-3. **Fase 3 — Expansión a Hispanoamérica (Mes 3 en adelante):**
+1. **Fase 1A — Cimientos y Calculadoras México (Completada):**
+   - Setup Next.js `16.5.0` App Router + Design System *Swiss Precision Minimal* (`by Xiknal`, isotipo verde `#16A34A`).
+   - Motor matemático fiscal y de tarifas México con pruebas unitarias verificadas + lanzamiento de las 4 calculadoras del Pilar A (`/calculadoras/*`).
+   - Puentes hacia `CotizaGratis.com` y `Xiknal.com` (`NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist`).
+2. **Fase 1B — Bóveda CoDi `0%` con Pey.mx / Hackathon `pey.build` (Completada):**
+   - Integración de Neon Postgres, Vercel Blob Private Store y API CoDi de Pey.mx con verificación *Standard Webhooks* (`/nuevo`, `/p/[slug]`, `/demo`).
+   - Despliegue productivo en dominio propio `https://comocobrar.com`.
+3. **Fase 2 — Kit WhatsApp, Hub pSEO y Monetización (En curso):**
+   - Publicación del Kit WhatsApp (`/herramientas/mensajes-cobro-whatsapp` y `/herramientas/ficha-visual-cobro`).
+   - Publicación de las 12 guías iniciales `/como-cobrar/[slug]` con Schema.org (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`) y activación de Google AdSense UX-Safe (`CLS = 0`).
+   - Cierre de pre-llenado en `CotizaGratis` y preservación de UTMs en `Xiknal`.
+4. **Fase 3 — Expansión a Hispanoamérica:**
    - Localización progresiva de calculadoras, monedas, impuestos locales (Colombia, Argentina, Chile, Perú, España) y guías regionales alineadas con las fases internacionales de `Xiknal` y `CotizaGratis`.
