@@ -24,8 +24,8 @@ gantt
     Generador de Mensajes (18 plantillas)           :done, s5, after s4c, 1d
     Ficha Visual PNG Canvas 2D + Web Share           :done, s6, after s5, 1d
     section Sprint 4: Puentes y Monetización
-    Prefill CotizaGratis & Triggers Xiknal           :s7, after s6, 3d
-    Slots AdSense UX-Safe & Consent Mode             :s8, after s7, 2d
+    Prefill CotizaGratis & Triggers Xiknal           :done, s7, after s6, 1d
+    Slots AdSense UX-Safe & Consent Mode             :done, s8, after s7, 1d
     section Sprint 5: Hub pSEO y Escala
     12 Guías SSG + Schema.org + Sitemap              :s9, after s8, 4d
     Auditoría CWV/A11y Continua                      :s10, after s9, 2d
@@ -67,10 +67,9 @@ gantt
 
 ### Sprint 4: Puentes del Ecosistema y Monetización UX-Safe
 
-- [x] Implementar `buildCotizaGratisUrl` y `buildXiknalUrl` con lectura de `NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist|direct` y UTMs completos (`utm_source=comocobrar`, `trigger_id`).
-- [ ] Ampliar `buildCotizaGratisUrl` con pre-llenado sin PII (`concepto`, `monto`, `moneda`, `iva`, `regimen`) coordinado con `QuoteContext.tsx` de `CotizaGratis`.
-- [ ] Crear componente de slot reservado para Google AdSense (`min-height` fijo para `CLS = 0`) ubicado únicamente debajo del bloque de resultado y CTA nativo.
-- [x] Implementar página `/terminos-y-privacidad` con aviso LFPDPPP, nota Zero-PII y disclaimer fiscal/legal orientativo.
+- [x] Endurecer `buildCotizaGratisUrl` (`sanitizeNonPiiConcept` en `src/lib/ecosystem.ts` removiendo correos y secuencias CLABE/tarjeta) y `buildXiknalUrl` (`NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist|direct`, UTMs y triggers contextuales) con pruebas unitarias en `tests/ecosystem.test.ts`. *(Nota: la lectura receptora de query params en `QuoteContext.tsx` corresponde al repositorio hermano `CotizaGratis`)*.
+- [x] Crear componente de slot reservado para Google AdSense (`src/components/monetization/AdSenseSlot.tsx` con `min-height` fijo para `CLS = 0`) ubicado debajo del bloque CTA en `EcosystemCtaBar.tsx`, cargador `AdSenseScript.tsx` con Consent Mode v2 y CSP dinámica en `next.config.ts`.
+- [x] Actualizar `/terminos-y-privacidad` cubriendo herramientas `Local-First` Zero-PII, Bóveda CoDi (`pey.mx`/Neon/Blob), puentes hacia CotizaGratis/Xiknal, publicidad UX-Safe y alcance orientativo.
 
 ### Sprint 5: Hub SEO Programático (`/como-cobrar/[slug]`) y Escala
 

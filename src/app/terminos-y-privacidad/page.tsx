@@ -5,7 +5,7 @@ import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Términos de Uso y Aviso de Privacidad",
   description:
-    "Política de privacidad Zero-PII conforme a la LFPDPPP y aviso legal orientativo de ComoCobrar.com (familia Xiknal).",
+    "Política de privacidad Zero-PII en calculadoras y Kit WhatsApp, manejo de entregables en Bóveda CoDi (Pey.mx), Consent Mode v2 y aviso legal orientativo de ComoCobrar.com.",
   alternates: {
     canonical: "/terminos-y-privacidad",
   },
@@ -28,7 +28,7 @@ export default function TerminosYPrivacidadPage() {
         <header className="space-y-3 border-b border-[#CBD5E1] pb-6">
           <span className="inline-flex items-center gap-1.5 rounded-md border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-1 font-mono text-xs font-bold uppercase text-[#15803D]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Zero-PII // Local-First
+            Privacidad LFPDPPP // Zero-PII en herramientas locales
           </span>
           <h1 className="text-2xl font-bold tracking-tight text-[#0D1117] sm:text-3xl">
             Términos de Uso y Aviso de Privacidad
@@ -40,31 +40,53 @@ export default function TerminosYPrivacidadPage() {
 
         <section className="space-y-3">
           <h2 className="text-lg font-semibold text-[#0D1117]">
-            1. Operación 100% Local-First (Cero datos personales en servidor)
+            1. Calculadoras y Kit WhatsApp: operación 100% Local-First (Zero-PII)
           </h2>
           <p className="text-sm leading-relaxed text-[#475569]">
-            <strong>ComoCobrar.com</strong> no solicita registro de cuentas ni almacena en
-            servidores propios los montos, conceptos, mensajes de cobranza ni claves bancarias
-            (CLABE) que captures en sus calculadoras o herramientas visuales. Todos los cálculos y
-            generación de fichas en formato PNG se ejecutan directamente en tu navegador.
+            Las calculadoras fiscales/de tarifas (<code className="font-mono">/calculadoras/*</code>
+            ) y el Kit Anti-Incomodidad WhatsApp (<code className="font-mono">/herramientas/*</code>
+            ) operan sin cuentas de usuario ni envío de datos a servidores propios. Los montos,
+            conceptos, mensajes de cobranza y claves bancarias (CLABE) se procesan exclusivamente en
+            tu navegador.
           </p>
           <p className="text-sm leading-relaxed text-[#475569]">
-            En caso de activar opciones locales de conveniencia, tus preferencias se guardan
-            únicamente en el almacenamiento local (<code className="font-mono">localStorage</code>)
-            de tu dispositivo, donde puedes borrarlas en cualquier momento.
+            Cuando activas la opción de conveniencia en la Ficha Visual de Cobro, tus datos de
+            emisor se almacenan únicamente en el <code className="font-mono">localStorage</code> de
+            tu propio dispositivo (<code className="font-mono">comocobrar_sender_prefs_v1</code>) y
+            pueden eliminarse en un clic con el botón <strong>«Limpiar datos guardados»</strong>.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-lg font-semibold text-[#0D1117]">
-            2. Transferencia voluntaria a propiedades de la familia Xiknal
+            2. Bóveda de Entregables con Cobro CoDi 0% (Pey.mx)
           </h2>
           <p className="text-sm leading-relaxed text-[#475569]">
-            Cuando decides hacer clic en los botones de derivación hacia{" "}
-            <strong>CotizaGratis.com</strong>, únicamente se pasan por URL parámetros comerciales
-            genéricos (concepto, monto, moneda, tasa de IVA y régimen) sin datos personales
-            identificables de tus clientes. Si solicitas acceso o utilizas{" "}
-            <strong>Xiknal.com</strong>, aplica su aviso de privacidad conforme a la LFPDPPP:
+            Al crear voluntariamente una liga de cobro en{" "}
+            <code className="font-mono">/nuevo</code>, <strong>ComoCobrar.com</strong> guarda
+            únicamente los metadatos mínimos necesarios del cobro en{" "}
+            <strong>Neon Postgres</strong> y el archivo adjunto en{" "}
+            <strong>Vercel Blob Private Store</strong> para habilitar el pago CoDi vía{" "}
+            <strong>Pey.mx</strong> sin requerir cuentas ni contraseñas.
+          </p>
+          <p className="text-sm leading-relaxed text-[#475569]">
+            Antes de confirmarse el pago mediante webhook firmado criptográficamente (*Standard
+            Webhooks*), la ruta privada del archivo y las URLs ocultas nunca se exponen al navegador
+            del cliente. Los archivos marcados como demostración (<code className="font-mono">/demo</code>)
+            pueden restablecerse o expirar de forma periódica.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-[#0D1117]">
+            3. Transferencia voluntaria sin PII a CotizaGratis.com y Xiknal.com
+          </h2>
+          <p className="text-sm leading-relaxed text-[#475569]">
+            Cuando decides hacer clic en los enlaces hacia{" "}
+            <strong>CotizaGratis.com</strong>, únicamente se envían parámetros comerciales genéricos
+            saneados (concepto sin correos ni CLABEs, monto, moneda, IVA y régimen) mediante query
+            parameters. Si solicitas acceso o utilizas <strong>Xiknal.com</strong>, aplica su aviso
+            de privacidad conforme a la LFPDPPP:
           </p>
           <p>
             <a
@@ -81,15 +103,28 @@ export default function TerminosYPrivacidadPage() {
 
         <section className="space-y-3">
           <h2 className="text-lg font-semibold text-[#0D1117]">
-            3. Alcance informativo y exención de responsabilidad fiscal y legal
+            4. Publicidad UX-Safe y Google Consent Mode v2
+          </h2>
+          <p className="text-sm leading-relaxed text-[#475569]">
+            Cuando la monetización mediante Google AdSense esté activa en{" "}
+            <strong>ComoCobrar.com</strong>, los bloques publicitarios se colocan únicamente con
+            altura reservada (<code className="font-mono">CLS = 0</code>) debajo de los resultados y
+            CTAs principales, respetando <strong>Google Consent Mode v2</strong> y sin acceso alguno
+            a formularios, montos o CLABEs capturados por el usuario.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold text-[#0D1117]">
+            5. Alcance informativo y exención de responsabilidad fiscal y legal
           </h2>
           <p className="text-sm leading-relaxed text-[#475569]">
             Las calculadoras de tarifas, estimaciones de IVA, retenciones de ISR para RESICO o PFAE,
-            comisiones de pasarelas de pago y guías sobre cobranza o pagarés tienen un carácter
-            estrictamente <strong>informativo y orientativo</strong>. Las tasas vigentes y supuestos
-            particulares pueden variar según tu situación ante el SAT o contratos aplicables; verifica
-            tus cifras con un contador público o asesor legal antes de emitir comprobantes fiscales
-            o iniciar acciones legales.
+            comisiones de pasarelas de pago y guías sobre cobranza tienen un carácter estrictamente{" "}
+            <strong>informativo y orientativo</strong>. Las tasas vigentes y supuestos particulares
+            pueden variar según tu situación ante el SAT o contratos aplicables; verifica tus cifras
+            con un contador público o asesor legal antes de emitir comprobantes fiscales CFDI o
+            iniciar acciones legales.
           </p>
         </section>
       </article>

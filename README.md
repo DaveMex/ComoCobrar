@@ -76,6 +76,7 @@ ComoCobrar/
 │   │   └── terminos-y-privacidad/        # Aviso legal y privacidad LFPDPPP
 │   ├── components/
 │   │   ├── calculators/                  # Componentes interactivos de calculadoras y CTA bar
+│   │   ├── monetization/                 # Slots AdSense UX-Safe (CLS = 0) y Consent Mode v2
 │   │   ├── tools/                        # Componentes del Kit WhatsApp y shell compartido
 │   │   ├── vault/                        # Formularios y vista cliente de Bóveda CoDi
 │   │   ├── Footer.tsx
@@ -94,6 +95,7 @@ ComoCobrar/
 │       └── watermark.ts                  # Generación de vista previa protegida con marca de agua
 ├── tests/
 │   ├── calculators.test.ts               # Pruebas unitarias del motor matemático MX
+│   ├── ecosystem.test.ts                 # Pruebas de puentes sin PII hacia CotizaGratis/Xiknal
 │   ├── vault-pey.test.ts                 # Pruebas de parsing/sanitización CoDi y Pey.mx
 │   └── whatsapp-kit.test.ts              # Pruebas del Kit WhatsApp (18 plantillas, CLABE, wa.me)
 ├── .env.example                          # Plantilla de variables de entorno

@@ -24,6 +24,20 @@ function stripTrailingSlash(url: string): string {
   return url.replace(/\/+$/, "");
 }
 
+/**
+ * Limpia el concepto comercial para pre-llenado hacia CotizaGratis.com
+ * garantizando que no viajen correos ni secuencias numéricas de 16–18 dígitos (CLABE/tarjeta).
+ */
+export function sanitizeNonPiiConcept(text: string): string {
+  return text
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "")
+    .replace(/\b(?:\d[\s-]?){16,18}\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 140)
+    .trim();
+}
+
 export function getHandoffMode(): XiknalHandoffMode {
   return process.env.NEXT_PUBLIC_XIKNAL_HANDOFF_MODE === "direct" ? "direct" : "waitlist";
 }
@@ -69,7 +83,10 @@ export function buildCotizaGratisUrl(params: BuildCotizaGratisUrlParams = {}): s
   try {
     const parsed = new URL(`${base}${path}`);
     if (params.concepto) {
-      parsed.searchParams.set("concepto", params.concepto.trim().slice(0, 140));
+      const cleanConcept = sanitizeNonPiiConcept(params.concepto);
+      if (cleanConcept) {
+        parsed.searchParams.set("concepto", cleanConcept);
+      }
     }
     if (typeof params.monto === "number" && Number.isFinite(params.monto) && params.monto > 0) {
       parsed.searchParams.set("monto", String(Math.round(params.monto * 100) / 100));

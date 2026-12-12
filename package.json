@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "db:init": "node scripts/init-db.mjs",
-    "test": "tsc tests/calculators.test.ts tests/vault-pey.test.ts tests/whatsapp-kit.test.ts --outDir /tmp/comocobrar-test --module nodenext --moduleResolution nodenext --target es2022 --rewriteRelativeImportExtensions --skipLibCheck --esModuleInterop && node --test /tmp/comocobrar-test/tests/*.test.js"
+    "test": "tsc tests/calculators.test.ts tests/vault-pey.test.ts tests/whatsapp-kit.test.ts tests/ecosystem.test.ts --outDir /tmp/comocobrar-test --module nodenext --moduleResolution nodenext --target es2022 --rewriteRelativeImportExtensions --skipLibCheck --esModuleInterop && node --test /tmp/comocobrar-test/tests/*.test.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

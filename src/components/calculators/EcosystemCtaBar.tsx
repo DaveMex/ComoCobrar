@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, ExternalLink, FileText } from "lucide-react";
 import { XiknalIcon } from "@/components/XiknalIcon";
+import { AdSenseSlot } from "@/components/monetization/AdSenseSlot";
 import {
   buildCotizaGratisUrl,
   buildXiknalUrl,
@@ -83,6 +84,8 @@ export function EcosystemCtaBar({
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
+
+      <AdSenseSlot slot="tool_below_cta" format="horizontal" />
     </div>
   );
 }

@@ -103,7 +103,7 @@ PEY_BANK_ACCOUNT_ID=
 
 ### 5.2 Puente sin PII hacia `CotizaGratis.com`
 
-Constructor centralizado (`buildCotizaGratisPrefillUrl`) que valida y limita longitud de query params:
+Constructor centralizado (`buildCotizaGratisUrl` con `sanitizeNonPiiConcept`) que elimina correos electrónicos o secuencias numéricas de 16–18 dígitos y limita la longitud de query params:
 
 - `concepto` (string recortado a <= 140 caracteres)
 - `monto` (número positivo redondeado a 2 decimales)
