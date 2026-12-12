@@ -33,8 +33,8 @@
 3. **Kit Anti-Incomodidad para Cobrar por WhatsApp (`Local-First` — Implementado):**
    - [`/herramientas/mensajes-cobro-whatsapp`](https://comocobrar.com/herramientas/mensajes-cobro-whatsapp): `18` plantillas editables (`6` escenarios × `3` tonos) para WhatsApp (`wa.me`) y correo electrónico.
    - [`/herramientas/ficha-visual-cobro`](https://comocobrar.com/herramientas/ficha-visual-cobro): Ficha Visual de Cobro en PNG (`1080×1350` Canvas 2D) con validación Banxico de CLABE (18 dígitos), persistencia local opcional y Web Share API.
-4. **Siguientes Sprints (En Roadmap):**
-   - **Hub SEO Programático `/como-cobrar/[slug]` (Sprint 5):** `12` guías iniciales sincronizadas con `CotizaGratis.com` + slots AdSense UX-Safe.
+4. **Siguiente Sprint (Sprint 5 — PLG y Confianza E-E-A-T):**
+   - **Hub SEO Programático `/como-cobrar/[slug]`:** `12` guías iniciales sincronizadas con `CotizaGratis.com` enfocadas a conversión directa (Bóveda CoDi, CotizaGratis y Xiknal), más página institucional `/acerca` y afiliados USD opcionales (modelo 100% libre de anuncios display).
 
 ---
 
@@ -76,7 +76,6 @@ ComoCobrar/
 │   │   └── terminos-y-privacidad/        # Aviso legal y privacidad LFPDPPP
 │   ├── components/
 │   │   ├── calculators/                  # Componentes interactivos de calculadoras y CTA bar
-│   │   ├── monetization/                 # Slots AdSense UX-Safe (CLS = 0) y Consent Mode v2
 │   │   ├── tools/                        # Componentes del Kit WhatsApp y shell compartido
 │   │   ├── vault/                        # Formularios y vista cliente de Bóveda CoDi
 │   │   ├── Footer.tsx

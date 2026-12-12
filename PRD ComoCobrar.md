@@ -5,7 +5,7 @@
 | **Producto** | ComoCobrar.com |
 | **Ecosistema / Relación** | Herramienta gratuita *Top-of-Funnel* (TOFU / Lead Magnet PLG) de la familia **Xiknal** |
 | **Mercado Inicial** | México (Fase 1) → Hispanoamérica (Fase 2) |
-| **Modelo de Negocio** | Híbrido: Monetización por tráfico (Google AdSense UX-Safe) + Derivación PLG hacia **CotizaGratis.com** y **Xiknal.com** |
+| **Modelo de Negocio** | 100% PLG sin anuncios display: derivación cualificada hacia **CotizaGratis.com** y **Xiknal.com**, upsell natural de la Bóveda CoDi y afiliados contextuales opcionales no competidores |
 | **Plataforma** | Web App *Mobile-First* / Next.js `16.5.0` App Router (*Local-First* para calculadoras + Serverless transaccional para Bóveda CoDi sin cuentas) |
 
 ---
@@ -31,7 +31,7 @@ Mientras que **CotizaGratis.com** resuelve la creación inmediata de una cotizac
 
 1. **Captación Masiva de Tráfico Orgánico (SEO Exact-Match):** Posicionarse en el Top 3 de búsquedas de alta intención en México (*"cómo cobrar por [oficio]"*, *"calculadora RESICO retenciones"*, *"cómo cobrar por transferencia SPEI"*, *"mensaje para cobrar a un cliente por WhatsApp"*).
 2. **Time-to-Value Menor a 30 Segundos:** Cero muros de registro (*no sign-up wall*). El usuario entra, calcula o genera su mensaje/ficha y se lleva el resultado al instante.
-3. **Rentabilidad Autónoma vía Google AdSense UX-Safe:** Cubrir costos operativos (prácticamente `$0` en servidor gracias a arquitectura estática y ejecución en cliente) mediante ubicaciones publicitarias limpias que no degraden la conversión.
+3. **Confianza Institucional y Cero Anuncios Display (*Zero-Leakage PLG*):** Evitar banners programáticos que fuguen tráfico de alta intención hacia competidores de facturación o pasarelas, preservando la credibilidad financiera y el rendimiento máximo (CWV) al costo de servidor prácticamente `$0`.
 4. **Puente Cualificado hacia CotizaGratis y Xiknal:**
    - Derivar usuarios con precio ya calculado hacia **CotizaGratis.com** con pre-llenado automático (sin PII).
    - Derivar usuarios con dolor en cobros recurrentes, comisiones de pasarelas o facturación hacia **Xiknal.com** (modo `waitlist` durante prelanzamiento y modo `direct` tras apertura).
@@ -184,13 +184,16 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
 
 ---
 
-## 7. Estrategia de Monetización UX-Safe (AdSense vs. Conversión PLG)
+## 7. Estrategia de Conversión PLG (Cero Anuncios Display)
 
-| Zona de Pantalla | Regla Publicitaria | Prioridad Visual |
+Para proteger la confianza financiera del usuario y evitar fugar tráfico cualificado hacia competidores de facturación o pasarelas, **ComoCobrar.com opera 100% libre de anuncios display (sin Google AdSense ni scripts de rastreo publicitario)**:
+
+| Superficie | Estrategia de Conversión | Siguiente Paso Nativo |
 | --- | --- | --- |
-| **Cabecera y área interactiva de calculadoras / ficha** | Cero anuncios dentro de formularios o botones de acción para evitar clics accidentales y pérdida de confianza. | Herramienta + CTA hacia `CotizaGratis` / `Xiknal`. |
-| **Debajo del resultado de calculadora o generador** | Máximo 1 slot reservado con `min-height` fijo (`CLS = 0`) por debajo del bloque de resultado y CTA nativo. | Primero el CTA de valor del ecosistema; debajo el bloque AdSense. |
-| **Guías SEO `/como-cobrar/[slug]`** | Slots limpios entre secciones editoriales (debajo del primer bloque de contenido y antes de FAQs) con carga asíncrona diferida. | Contenido útil + herramienta incrustada arriba del pliegue. |
+| **Calculadoras MX (`/calculadoras/*`)** | Resultados exactos con *Zero-PII* y cero distracciones visuales dentro de formularios. | Botón hacia **Bóveda CoDi (`/nuevo`)**, prefill sin PII a **CotizaGratis.com** y trigger UTM a **Xiknal.com**. |
+| **Calculadora USD (`/calculadoras/cobrar-en-dolares`)** | Comparador transparente de comisiones y spread cambiario al recibir dólares desde México. | Afiliado contextual opcional no competidor (ej. **Wise** / **Payoneer** por env) + puente a **Xiknal.com**. |
+| **Bóveda CoDi (`/nuevo`, `/p/[slug]`)** | Cobro inmediato sin registro ni comisiones (`0%` CoDi vía Pey.mx) como gancho práctico. | Upsell natural tras recibir pago hacia **Xiknal.com** (timbrado **CFDI 4.0**, contratos SHA-256 y marca propia). |
+| **Guías SEO (`/como-cobrar/[slug]`)** | Herramienta incrustada *above the fold* + contenido accionable respaldado por página institucional `/acerca` (E-E-A-T). | Triple puente contextual (`Bóveda CoDi` / `CotizaGratis` / `Xiknal`) sin banners externos. |
 
 ---
 
@@ -200,7 +203,7 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
    - **Calculadoras y Kit WhatsApp (`/calculadoras/*`, `/herramientas/*`):** 100% *Local-First* en navegador; no transmiten ni almacenan nombres de clientes, montos ni CLABEs en servidor. Cualquier persistencia de conveniencia vive en `localStorage` con borrado explícito.
    - **Bóveda CoDi (`/nuevo`, `/p/[slug]`):** Únicamente persiste en **Neon Postgres** y **Vercel Blob Private Store** los metadatos mínimos del cobro y el entregable protegido; nunca expone `storage_path`, `target_url` ni `manage_token` antes de confirmarse el pago por webhook firmado.
 2. **Transparencia Orientativa:** Todas las calculadoras muestran la fecha/año de tasas de referencia y aclaran que los cálculos fiscales (RESICO, PFAE, IVA, retenciones) y guías sobre pagarés son **informativos/orientativos** y no sustituyen asesoría contable o legal personalizada.
-3. **Consentimiento y Cookies:** Compatibilidad con Google Consent Mode v2 para bloques de AdSense y página `/terminos-y-privacidad` obligatoria desde el lanzamiento.
+3. **Cero Trackers Publicitarios ni Cookies de Terceros:** `ComoCobrar.com` no carga redes de anuncios ni cookies publicitarias; mantiene `/terminos-y-privacidad` y se complementará con `/acerca` para reforzar transparencia institucional (E-E-A-T).
 
 ---
 
@@ -227,8 +230,9 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
    - Despliegue productivo en dominio propio `https://comocobrar.com`.
 3. **Fase 1C — Kit Anti-Incomodidad WhatsApp (Completada):**
    - Publicación del Kit WhatsApp (`/herramientas/mensajes-cobro-whatsapp` con 18 plantillas y `/herramientas/ficha-visual-cobro` con validación CLABE Banxico y exportación PNG `1080×1350` en Canvas 2D).
-4. **Fase 2 — Hub pSEO y Monetización (En curso):**
-   - Publicación de las 12 guías iniciales `/como-cobrar/[slug]` con Schema.org (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`) y activación de Google AdSense UX-Safe (`CLS = 0`).
+4. **Fase 2 — Hub pSEO PLG y Confianza E-E-A-T (Siguiente sprint):**
+   - Publicación de las 12 guías iniciales `/como-cobrar/[slug]` con Schema.org (`HowTo`, `FAQPage`, `BreadcrumbList`) orientadas 100% a conversión hacia Bóveda CoDi, CotizaGratis y Xiknal.
+   - Página institucional `/acerca` (identidad editorial Xiknal Digital, metodología de tasas MX y modelo libre de anuncios) + soporte opcional de afiliados contextuales no competidores en calculadora USD.
    - Cierre de pre-llenado en `CotizaGratis` y preservación de UTMs en `Xiknal`.
 5. **Fase 3 — Expansión a Hispanoamérica:**
    - Localización progresiva de calculadoras, monedas, impuestos locales (Colombia, Argentina, Chile, Perú, España) y guías regionales alineadas con las fases internacionales de `Xiknal` y `CotizaGratis`.

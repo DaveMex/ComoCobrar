@@ -23,12 +23,12 @@ gantt
     section Sprint 3: Kit WhatsApp
     Generador de Mensajes (18 plantillas)           :done, s5, after s4c, 1d
     Ficha Visual PNG Canvas 2D + Web Share           :done, s6, after s5, 1d
-    section Sprint 4: Puentes y Monetización
+    section Sprint 4: Puentes y Privacidad
     Prefill CotizaGratis & Triggers Xiknal           :done, s7, after s6, 1d
-    Slots AdSense UX-Safe & Consent Mode             :done, s8, after s7, 1d
-    section Sprint 5: Hub pSEO y Escala
-    12 Guías SSG + Schema.org + Sitemap              :s9, after s8, 4d
-    Auditoría CWV/A11y Continua                      :s10, after s9, 2d
+    CSP Estricta Zero-Ads & Privacidad LFPDPPP       :done, s8, after s7, 1d
+    section Sprint 5: Hub pSEO PLG y Confianza
+    12 Guías PLG + Página /acerca (E-E-A-T)          :s9, after s8, 4d
+    Afiliados USD Opcionales & Auditoría CWV         :s10, after s9, 2d
 ```
 
 ---
@@ -65,18 +65,18 @@ gantt
 - [x] Construir `/herramientas/mensajes-cobro-whatsapp` con 6 escenarios × 3 tonos (`18` plantillas base editables en `src/lib/whatsapp/templates.ts`), copiar en 1 clic, copiar para correo y apertura directa en `wa.me`.
 - [x] Construir `/herramientas/ficha-visual-cobro` (`src/lib/canvas/paymentCard.ts`) con vista previa en vivo, validación de CLABE Banxico (18 dígitos), persistencia local opcional en `localStorage` (`comocobrar_sender_prefs_v1`) con botón de borrado y exportación PNG 2x (`1080×1350`) vía Canvas 2D + Web Share API.
 
-### Sprint 4: Puentes del Ecosistema y Monetización UX-Safe
+### Sprint 4: Puentes del Ecosistema, Privacidad y Cero Anuncios (Zero-Ads PLG)
 
 - [x] Endurecer `buildCotizaGratisUrl` (`sanitizeNonPiiConcept` en `src/lib/ecosystem.ts` removiendo correos y secuencias CLABE/tarjeta) y `buildXiknalUrl` (`NEXT_PUBLIC_XIKNAL_HANDOFF_MODE=waitlist|direct`, UTMs y triggers contextuales) con pruebas unitarias en `tests/ecosystem.test.ts`. *(Nota: la lectura receptora de query params en `QuoteContext.tsx` corresponde al repositorio hermano `CotizaGratis`)*.
-- [x] Crear componente de slot reservado para Google AdSense (`src/components/monetization/AdSenseSlot.tsx` con `min-height` fijo para `CLS = 0`) ubicado debajo del bloque CTA en `EcosystemCtaBar.tsx`, cargador `AdSenseScript.tsx` con Consent Mode v2 y CSP dinámica en `next.config.ts`.
-- [x] Actualizar `/terminos-y-privacidad` cubriendo herramientas `Local-First` Zero-PII, Bóveda CoDi (`pey.mx`/Neon/Blob), puentes hacia CotizaGratis/Xiknal, publicidad UX-Safe y alcance orientativo.
+- [x] Definir estrategia 100% PLG libre de anuncios display (removiendo Google AdSense/Consent Mode y dejando la CSP estrictamente limitada a `'self'` en `next.config.ts`) para evitar fuga de tráfico a competidores y preservar `CLS = 0`.
+- [x] Actualizar `/terminos-y-privacidad` cubriendo herramientas `Local-First` Zero-PII, Bóveda CoDi (`pey.mx`/Neon/Blob), puentes hacia CotizaGratis/Xiknal, modelo libre de anuncios display y alcance orientativo.
 
-### Sprint 5: Hub SEO Programático (`/como-cobrar/[slug]`) y Escala
+### Sprint 5: Hub SEO Programático PLG (`/como-cobrar/[slug]`), E-E-A-T y Cierre
 
-- [ ] Definir catálogo tipado para las **12 guías iniciales** (6 oficios sincronizados 1:1 con `CotizaGratis` + 6 guías situacionales MX, incluyendo `/como-cobrar/por-spei-sin-comisiones`).
-- [ ] Generar rutas estáticas SSG con herramienta incrustada *above the fold* y datos estructurados JSON-LD (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`).
-- [ ] Configurar `src/app/sitemap.ts`, `src/app/robots.ts` e imagen Open Graph dinámica.
-- [ ] Ejecutar auditoría Lighthouse (Desktop 100 / Móvil >= 95, `CLS = 0`, Accesibilidad 100) sobre `https://comocobrar.com`.
+- [ ] Definir catálogo tipado para las **12 guías iniciales** (`6` oficios sincronizados 1:1 con `CotizaGratis` + `6` situacionales MX, incluyendo `/como-cobrar/por-spei-sin-comisiones`) orientadas a conversión PLG con herramienta incrustada *above the fold* y triple puente (`/nuevo` CoDi `0%` → `CotizaGratis` → `Xiknal`).
+- [ ] Crear página institucional **`/acerca`** (identidad editorial Xiknal Digital, metodología de cálculos fiscales MX y modelo 100% libre de anuncios display para fortalecer señales E-E-A-T en temática financiera).
+- [ ] Agregar soporte opcional de afiliados contextuales no competidores (`NEXT_PUBLIC_AFFILIATE_WISE_URL`, `NEXT_PUBLIC_AFFILIATE_PAYONEER_URL`) en `/calculadoras/cobrar-en-dolares` y `/como-cobrar/en-dolares-desde-mexico`, sin banners ni scripts de rastreo externos.
+- [ ] Actualizar `src/app/sitemap.ts` dinámicamente con las 12 guías y `/acerca`, emitir datos estructurados JSON-LD (`HowTo`, `FAQPage`, `BreadcrumbList`) y ejecutar auditoría Lighthouse (Desktop 100 / Móvil >= 95, `CLS = 0`, Accesibilidad 100) sobre `https://comocobrar.com`.
 
 ---
 

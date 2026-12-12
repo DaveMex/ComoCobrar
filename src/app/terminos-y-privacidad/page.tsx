@@ -5,7 +5,7 @@ import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Términos de Uso y Aviso de Privacidad",
   description:
-    "Política de privacidad Zero-PII en calculadoras y Kit WhatsApp, manejo de entregables en Bóveda CoDi (Pey.mx), Consent Mode v2 y aviso legal orientativo de ComoCobrar.com.",
+    "Política de privacidad Zero-PII en calculadoras y Kit WhatsApp, manejo de entregables en Bóveda CoDi (Pey.mx), modelo libre de anuncios display y aviso legal orientativo de ComoCobrar.com.",
   alternates: {
     canonical: "/terminos-y-privacidad",
   },
@@ -103,14 +103,15 @@ export default function TerminosYPrivacidadPage() {
 
         <section className="space-y-3">
           <h2 className="text-lg font-semibold text-[#0D1117]">
-            4. Publicidad UX-Safe y Google Consent Mode v2
+            4. Modelo libre de anuncios display y enlaces contextuales
           </h2>
           <p className="text-sm leading-relaxed text-[#475569]">
-            Cuando la monetización mediante Google AdSense esté activa en{" "}
-            <strong>ComoCobrar.com</strong>, los bloques publicitarios se colocan únicamente con
-            altura reservada (<code className="font-mono">CLS = 0</code>) debajo de los resultados y
-            CTAs principales, respetando <strong>Google Consent Mode v2</strong> y sin acceso alguno
-            a formularios, montos o CLABEs capturados por el usuario.
+            <strong>ComoCobrar.com</strong> no integra Google AdSense, banners publicitarios
+            programáticos ni scripts de rastreo publicitario de terceros. El proyecto se sostiene
+            como herramienta gratuita <em>Product-Led Growth (PLG)</em> de{" "}
+            <strong>Xiknal Digital, S.A.S.</strong> y puede incluir enlaces contextuales
+            claramente identificados a servicios o plataformas complementarias cuando aporten valor
+            directo al usuario.
           </p>
         </section>
 

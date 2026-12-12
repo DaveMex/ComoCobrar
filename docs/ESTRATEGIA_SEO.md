@@ -8,7 +8,10 @@
 ## 1. Arquitectura Oficial de URLs
 
 ```text
-/                                              -> Hub principal + acceso directo a calculadoras y kit WhatsApp
+/                                              -> Hub principal + acceso directo a Bóveda CoDi, calculadoras y kit WhatsApp
+/nuevo                                         -> Creador de Bóveda de Entregables con Cobro CoDi 0% (Pey.mx)
+/demo                                          -> Demo en vivo de $1.00 MXN con CoDi
+/p/[slug]                                      -> Página pública de pago CoDi y desbloqueo de entregable
 /calculadoras/tarifa-freelance                 -> Calculadora de tarifa por hora / proyecto (Pilar A)
 /calculadoras/impuestos-resico-retenciones     -> Calculadora bruto/neto RESICO, PFAE e IVA 2/3 (Pilar A)
 /calculadoras/comisiones-pasarelas             -> Comparador SPEI 0% vs Stripe, Mercado Pago, PayPal y Clip (Pilar A)
@@ -16,7 +19,8 @@
 /herramientas/mensajes-cobro-whatsapp          -> Generador de mensajes de cobro y seguimiento (Pilar B)
 /herramientas/ficha-visual-cobro               -> Generador de tarjeta PNG con CLABE y monto sin servidor (Pilar B)
 /como-cobrar/[slug]                            -> Guías programáticas anti-thin-content con herramienta incrustada (Pilar C)
-/terminos-y-privacidad                         -> Aviso legal orientativo, LFPDPPP y requisitos AdSense
+/acerca                                        -> Identidad editorial Xiknal, metodología fiscal MX y modelo Zero-Ads (E-E-A-T)
+/terminos-y-privacidad                         -> Aviso legal orientativo, LFPDPPP y transparencia libre de anuncios display
 ```
 
 ### Regla de No Canibalización con `CotizaGratis.com`

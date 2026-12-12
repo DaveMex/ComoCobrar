@@ -51,7 +51,7 @@ graph TD
 | **Motor Matemático** | **Funciones puras TypeScript (`src/lib/calculators/*`)** | Cero dependencias externas pesadas, determinismo total y pruebas unitarias directas. |
 | **Generación de Ficha PNG** | **Canvas 2D nativo del navegador (2x HiDPI)** | Renderizado instantáneo offline, cero costo de Puppeteer/serverless y la CLABE nunca toca la red. |
 | **Persistencia Local** | **`localStorage` opcional (solo preferencias del emisor)** | Recuerda nombre comercial, banco o CLABE localmente si el usuario lo desea, con botón explícito de borrado. |
-| **Monetización AdSense** | **Carga asíncrona diferida + slots reservados** | `min-height` fijo para garantizar `CLS = 0` y prioridad visual a los CTAs del ecosistema. |
+| **Conversión PLG (Zero-Ads)** | **Puentes nativos + Afiliados USD opcionales** | Cero scripts de anuncios ni fugas a competidores; CTAs hacia Bóveda CoDi, `CotizaGratis.com` y `Xiknal.com` garantizando `CLS = 0`. |
 
 ---
 
@@ -122,9 +122,9 @@ Constructor centralizado (`buildCotizaGratisUrl` con `sanitizeNonPiiConcept`) qu
    - `Referrer-Policy: strict-origin-when-cross-origin`
    - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
    - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
-   - `Content-Security-Policy` estricta (actualizada si se habilita AdSense y Consent Mode v2).
-2. **Sanitización de entradas:** Validación y escape de textos antes de construir URLs `wa.me`, query params hacia CotizaGratis o texto dibujado en Canvas (`fillText` no interpreta HTML).
+   - `Content-Security-Policy` estricta (`'self'`, sin hosts ni scripts publicitarios de terceros).
+2. **Sanitización de entradas:** Validación y escape de textos antes de construir URLs `wa.me`, query params hacia CotizaGratis (`sanitizeNonPiiConcept`) o texto dibujado en Canvas (`fillText` no interpreta HTML).
 3. **Objetivos Core Web Vitals:**
    - `LCP < 1.2s`
-   - `CLS = 0` (especialmente en bloques reservados de AdSense y resultados reactivos)
+   - `CLS = 0` (sin inyecciones publicitarias ni saltos de layout)
    - `INP < 100ms`
