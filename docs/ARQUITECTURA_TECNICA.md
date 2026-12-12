@@ -40,18 +40,18 @@ graph TD
 
 ## 2. Stack Tecnológico Seleccionado
 
-|Capa|Tecnología|Justificación Técnica|
-|---|---|---|
-|**Framework Base**|**Next.js `16.5.0` (App Router) + React `19.3.1` + TypeScript estricto**|Generación estática (SSG) para calculadoras/guías y Route Handlers dinámicos para Bóveda CoDi y webhooks.|
-|**Diseño y Estilos**|**Tailwind CSS v4 + Tokens Swiss Precision Minimal (`by Xiknal`)**|Consistencia visual con `Xiknal` y `CotizaGratis`, superficies limpias (`#F8FAFC`/`#FFFFFF`), bordes `#CBD5E1`, isotipo verde **`#16A34A`**, acento `#e73f11` en CTAs Xiknal y cifras `tabular-nums`.|
-|**Base de Datos (Bóveda CoDi)**|**Neon Postgres (`@neondatabase/serverless`)**|Almacena estado de cobros (`public.charges`) y registro idempotente de webhooks (`public.webhook_events`).|
-|**Almacenamiento Privado**|**Vercel Blob (`@vercel/blob`, store `private`)**|Resguarda entregables privados y vistas previas con marca de agua sin exponer URLs directas al navegador.|
-|**Pagos CoDi y Seguridad Webhook**|**Pey.mx API + `standardwebhooks` + `qrcode`**|Genera QR / Push CoDi sin comisiones y valida firmas criptográficas en `POST /api/webhooks/pey`.|
-|**Iconografía**|**Lucide React**|Consistencia con ambos repositorios hermanos y bundle ligero mediante tree-shaking.|
-|**Motor Matemático**|**Funciones puras TypeScript (`src/lib/calculators/*`)**|Cero dependencias externas pesadas, determinismo total y pruebas unitarias directas.|
-|**Generación de Ficha PNG**|**Canvas 2D nativo del navegador (2x HiDPI)**|Renderizado instantáneo offline, cero costo de Puppeteer/serverless y la CLABE nunca toca la red.|
-|**Persistencia Local**|**`localStorage` opcional (solo preferencias del emisor)**|Recuerda nombre comercial, banco o CLABE localmente si el usuario lo desea, con botón explícito de borrado.|
-|**Monetización AdSense**|**Carga asíncrona diferida + slots reservados**|`min-height` fijo para garantizar `CLS = 0` y prioridad visual a los CTAs del ecosistema.|
+| Capa | Tecnología | Justificación Técnica |
+| --- | --- | --- |
+| **Framework Base** | **Next.js `16.5.0` (App Router) + React `19.3.1` + TypeScript estricto** | Generación estática (SSG) para calculadoras/guías y Route Handlers dinámicos para Bóveda CoDi y webhooks. |
+| **Diseño y Estilos** | **Tailwind CSS v4 + Tokens Swiss Precision Minimal (`by Xiknal`)** | Consistencia visual con `Xiknal` y `CotizaGratis`, superficies limpias (`#F8FAFC`/`#FFFFFF`), bordes `#CBD5E1`, isotipo verde **`#16A34A`**, acento `#e73f11` en CTAs Xiknal y cifras `tabular-nums`. |
+| **Base de Datos (Bóveda CoDi)** | **Neon Postgres (`@neondatabase/serverless`)** | Almacena estado de cobros (`public.charges`) y registro idempotente de webhooks (`public.webhook_events`). |
+| **Almacenamiento Privado** | **Vercel Blob (`@vercel/blob`, store `private`)** | Resguarda entregables privados y vistas previas con marca de agua sin exponer URLs directas al navegador. |
+| **Pagos CoDi y Seguridad Webhook** | **Pey.mx API + `standardwebhooks` + `qrcode`** | Genera QR / Push CoDi sin comisiones y valida firmas criptográficas en `POST /api/webhooks/pey`. |
+| **Iconografía** | **Lucide React** | Consistencia con ambos repositorios hermanos y bundle ligero mediante tree-shaking. |
+| **Motor Matemático** | **Funciones puras TypeScript (`src/lib/calculators/*`)** | Cero dependencias externas pesadas, determinismo total y pruebas unitarias directas. |
+| **Generación de Ficha PNG** | **Canvas 2D nativo del navegador (2x HiDPI)** | Renderizado instantáneo offline, cero costo de Puppeteer/serverless y la CLABE nunca toca la red. |
+| **Persistencia Local** | **`localStorage` opcional (solo preferencias del emisor)** | Recuerda nombre comercial, banco o CLABE localmente si el usuario lo desea, con botón explícito de borrado. |
+| **Monetización AdSense** | **Carga asíncrona diferida + slots reservados** | `min-height` fijo para garantizar `CLS = 0` y prioridad visual a los CTAs del ecosistema. |
 
 ---
 

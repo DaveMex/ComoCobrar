@@ -21,8 +21,8 @@ gantt
     Esquema Neon + Blob Privado + API Pey.mx         :done, s4b, 2026-12-11, 1d
     UI /nuevo, /p/[slug], /demo & Dominio Live       :done, s4c, after s4b, 1d
     section Sprint 3: Kit WhatsApp
-    Generador de Mensajes (18+ plantillas)           :s5, after s4c, 3d
-    Ficha Visual PNG Canvas 2D + Web Share           :s6, after s5, 3d
+    Generador de Mensajes (18 plantillas)           :done, s5, after s4c, 1d
+    Ficha Visual PNG Canvas 2D + Web Share           :done, s6, after s5, 1d
     section Sprint 4: Puentes y Monetización
     Prefill CotizaGratis & Triggers Xiknal           :s7, after s6, 3d
     Slots AdSense UX-Safe & Consent Mode             :s8, after s7, 2d
@@ -62,8 +62,8 @@ gantt
 
 ### Sprint 3: Kit Anti-Incomodidad WhatsApp (Pilar B)
 
-- [ ] Construir `/herramientas/mensajes-cobro-whatsapp` con 6 escenarios × 3 tonos (`18` plantillas base editables), copiar en 1 clic, copiar para correo y apertura directa en `wa.me`.
-- [ ] Construir `/herramientas/ficha-visual-cobro` con vista previa en vivo, validación de CLABE (18 dígitos), persistencia local opcional en `localStorage` con botón de borrado y exportación PNG 2x vía Canvas 2D + Web Share API.
+- [x] Construir `/herramientas/mensajes-cobro-whatsapp` con 6 escenarios × 3 tonos (`18` plantillas base editables en `src/lib/whatsapp/templates.ts`), copiar en 1 clic, copiar para correo y apertura directa en `wa.me`.
+- [x] Construir `/herramientas/ficha-visual-cobro` (`src/lib/canvas/paymentCard.ts`) con vista previa en vivo, validación de CLABE Banxico (18 dígitos), persistencia local opcional en `localStorage` (`comocobrar_sender_prefs_v1`) con botón de borrado y exportación PNG 2x (`1080×1350`) vía Canvas 2D + Web Share API.
 
 ### Sprint 4: Puentes del Ecosistema y Monetización UX-Safe
 

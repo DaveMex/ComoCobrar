@@ -58,18 +58,20 @@ const CALCULATORS = [
 const WHATSAPP_TOOLS = [
   {
     id: "mensajes-whatsapp",
+    href: "/herramientas/mensajes-cobro-whatsapp",
     title: "Generador de Mensajes de Cobro (WhatsApp y Correo)",
     description:
       "18 plantillas editables para pedir anticipo, entregar proyecto y recordar pagos vencidos en tono cercano, profesional o firme.",
-    badge: "Sprint 3",
+    badge: "Disponible",
     icon: MessageSquareText,
   },
   {
     id: "ficha-visual",
+    href: "/herramientas/ficha-visual-cobro",
     title: "Generador de Ficha Visual de Cobro (PNG)",
     description:
-      "Crea una tarjeta descargable con monto, concepto, fecha límite y CLABE lista para compartir por WhatsApp, 100% en tu navegador.",
-    badge: "Sprint 3",
+      "Crea una tarjeta descargable con monto, concepto, fecha límite y CLABE validada lista para compartir por WhatsApp, 100% en tu navegador.",
+    badge: "Disponible",
     icon: FileImage,
   },
 ] as const;
@@ -258,23 +260,33 @@ export default function HomePage() {
             {WHATSAPP_TOOLS.map((tool) => {
               const Icon = tool.icon;
               return (
-                <article
+                <Link
                   key={tool.id}
-                  className="flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-6 transition-colors hover:border-[#0D1117]"
+                  href={tool.href}
+                  className="group flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-6 transition-colors hover:border-[#0D1117]"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#a7f3d0] bg-[#ecfdf5] text-[#15803D]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <span className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#475569]">
+                      <span className="rounded-md border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-1 font-mono text-[11px] font-bold text-[#15803D]">
                         {tool.badge}
                       </span>
                     </div>
-                    <h3 className="text-lg font-semibold text-[#0D1117]">{tool.title}</h3>
+                    <h3 className="text-lg font-semibold text-[#0D1117] group-hover:text-[#15803D]">
+                      {tool.title}
+                    </h3>
                     <p className="text-sm leading-relaxed text-[#475569]">{tool.description}</p>
                   </div>
-                </article>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0D1117] group-hover:text-[#15803D]">
+                    <span>Abrir herramienta</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
               );
             })}
           </div>

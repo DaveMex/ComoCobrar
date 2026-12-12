@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { href: "/nuevo", label: "Bóveda CoDi" },
   { href: "/demo", label: "Demo $1" },
   { href: "/#calculadoras", label: "Calculadoras" },
-  { href: "/#guias", label: "Guías" },
+  { href: "/#kit-whatsapp", label: "Kit WhatsApp" },
 ] as const;
 
 export function Header() {
@@ -113,7 +113,8 @@ export function Header() {
               const isActive =
                 (item.href === "/nuevo" && pathname === "/nuevo") ||
                 (item.href === "/demo" && pathname === "/demo") ||
-                (item.href === "/#calculadoras" && pathname.startsWith("/calculadoras"));
+                (item.href === "/#calculadoras" && pathname.startsWith("/calculadoras")) ||
+                (item.href === "/#kit-whatsapp" && pathname.startsWith("/herramientas"));
               return (
                 <li key={item.href}>
                   <Link

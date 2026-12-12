@@ -1,0 +1,7 @@
+node_modules/
+node_modules/**
+.next/
+.next/**
+AGENTS.md
+docs/ComoCobrar_2.md
+docs/borrador-rutas-iniciales.md

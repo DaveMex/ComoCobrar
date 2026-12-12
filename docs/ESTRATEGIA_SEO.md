@@ -43,25 +43,25 @@ Cada guía programática debe aportar utilidad inmediata y diferenciada desde el
 
 ### 3.1 Seis Guías por Oficio (Sincronizadas 1:1 con `CotizaGratis`)
 
-|Slug URL|Target Keyword Principal|Herramienta Incrustada|Puente en Ecosistema|
-|---|---|---|---|
-|`/como-cobrar/diseno-grafico`|*cómo cobrar diseño gráfico y logotipos en México*|Calculadora de Tarifa Freelance|Enlace a `/plantilla/diseno-grafico` en CotizaGratis + Xiknal|
-|`/como-cobrar/desarrollo-web`|*cómo cobrar por hacer una página web en México*|Calculadora de Tarifa + Retenciones|Enlace a `/plantilla/desarrollo-web` en CotizaGratis + Xiknal|
-|`/como-cobrar/fotografia-y-video`|*cómo cobrar sesión de fotos y video para eventos*|Calculadora de Tarifa + Mensajes Anticipo|Enlace a `/plantilla/fotografia-y-video` en CotizaGratis|
-|`/como-cobrar/marketing-digital`|*cómo cobrar gestión de redes sociales y ads*|Calculadora de Tarifa / Iguala Mensual|Enlace a `/plantilla/marketing-digital` en CotizaGratis + Xiknal|
-|`/como-cobrar/arquitectura-y-planos`|*cómo cobrar proyecto arquitectónico por m2*|Calculadora de Tarifa + Hitos|Enlace a `/plantilla/arquitectura-y-planos` en CotizaGratis|
-|`/como-cobrar/remodelacion-y-albanileria`|*cómo cobrar mano de obra de albañilería y remodelación*|Ficha Visual de Cobro + Mensajes Anticipo|Enlace a `/plantilla/remodelacion-y-albanileria` en CotizaGratis|
+| Slug URL | Target Keyword Principal | Herramienta Incrustada | Puente en Ecosistema |
+| --- | --- | --- | --- |
+| `/como-cobrar/diseno-grafico` | *cómo cobrar diseño gráfico y logotipos en México* | Calculadora de Tarifa Freelance | Enlace a `/plantilla/diseno-grafico` en CotizaGratis + Xiknal |
+| `/como-cobrar/desarrollo-web` | *cómo cobrar por hacer una página web en México* | Calculadora de Tarifa + Retenciones | Enlace a `/plantilla/desarrollo-web` en CotizaGratis + Xiknal |
+| `/como-cobrar/fotografia-y-video` | *cómo cobrar sesión de fotos y video para eventos* | Calculadora de Tarifa + Mensajes Anticipo | Enlace a `/plantilla/fotografia-y-video` en CotizaGratis |
+| `/como-cobrar/marketing-digital` | *cómo cobrar gestión de redes sociales y ads* | Calculadora de Tarifa / Iguala Mensual | Enlace a `/plantilla/marketing-digital` en CotizaGratis + Xiknal |
+| `/como-cobrar/arquitectura-y-planos` | *cómo cobrar proyecto arquitectónico por m2* | Calculadora de Tarifa + Hitos | Enlace a `/plantilla/arquitectura-y-planos` en CotizaGratis |
+| `/como-cobrar/remodelacion-y-albanileria` | *cómo cobrar mano de obra de albañilería y remodelación* | Ficha Visual de Cobro + Mensajes Anticipo | Enlace a `/plantilla/remodelacion-y-albanileria` en CotizaGratis |
 
 ### 3.2 Seis Guías Situacionales de Alta Demanda en México
 
-|Slug URL|Target Keyword Principal|Herramienta Incrustada|Puente en Ecosistema|
-|---|---|---|---|
-|`/como-cobrar/por-spei-sin-comisiones`|*cómo cobrar por transferencia SPEI sin comisiones*|Comparador SPEI vs Pasarelas + Ficha Visual|Destino del enlace «Guía de pagos SPEI» desde `xiknal.com`|
-|`/como-cobrar/con-resico-y-retenciones`|*cómo cobrar en RESICO a persona moral retenciones*|Calculadora Fiscal RESICO/PFAE|Prefill hacia `cotizagratis.com` + CFDI 4.0 en `xiknal.com`|
-|`/como-cobrar/en-dolares-desde-mexico`|*cómo cobrar en dólares desde México sin perder comisiones*|Calculadora de Cobro en USD|Cotización USD en `cotizagratis.com` / Commercial Invoice en `xiknal.com`|
-|`/como-cobrar/anticipo-por-whatsapp`|*cómo pedir anticipo a un cliente por WhatsApp*|Generador de Mensajes + Ficha PNG|Contrato + cobro anticipo en `xiknal.com`|
-|`/como-cobrar/factura-vencida-sin-perder-cliente`|*cómo cobrar una factura vencida por WhatsApp*|Generador de Mensajes (Recordatorios 1–30d)|Seguimiento formal y pagos en `xiknal.com`|
-|`/como-cobrar/un-pagare-en-mexico`|*cómo cobrar un pagaré en México pasos y requisitos*|Calculadora de intereses moratorios / aviso|Contenido informativo + aviso legal orientativo|
+| Slug URL | Target Keyword Principal | Herramienta Incrustada | Puente en Ecosistema |
+| --- | --- | --- | --- |
+| `/como-cobrar/por-spei-sin-comisiones` | *cómo cobrar por transferencia SPEI sin comisiones* | Comparador SPEI vs Pasarelas + Ficha Visual | Destino del enlace «Guía de pagos SPEI» desde `xiknal.com` |
+| `/como-cobrar/con-resico-y-retenciones` | *cómo cobrar en RESICO a persona moral retenciones* | Calculadora Fiscal RESICO/PFAE | Prefill hacia `cotizagratis.com` + CFDI 4.0 en `xiknal.com` |
+| `/como-cobrar/en-dolares-desde-mexico` | *cómo cobrar en dólares desde México sin perder comisiones* | Calculadora de Cobro en USD | Cotización USD en `cotizagratis.com` / Commercial Invoice en `xiknal.com` |
+| `/como-cobrar/anticipo-por-whatsapp` | *cómo pedir anticipo a un cliente por WhatsApp* | Generador de Mensajes + Ficha PNG | Contrato + cobro anticipo en `xiknal.com` |
+| `/como-cobrar/factura-vencida-sin-perder-cliente` | *cómo cobrar una factura vencida por WhatsApp* | Generador de Mensajes (Recordatorios 1–30d) | Seguimiento formal y pagos en `xiknal.com` |
+| `/como-cobrar/un-pagare-en-mexico` | *cómo cobrar un pagaré en México pasos y requisitos* | Calculadora de intereses moratorios / aviso | Contenido informativo + aviso legal orientativo |
 
 ---
 

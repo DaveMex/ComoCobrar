@@ -21,17 +21,19 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://comocobrar.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ComoCobrar.com — Calculadoras, Kit WhatsApp y Guías para Cobrar en México",
+    default: "ComoCobrar.com — Bóveda CoDi 0% y Calculadoras para Cobrar en México",
     template: "%s | ComoCobrar.com",
   },
   description:
-    "Calcula tarifas freelance, retenciones RESICO e IVA, comisiones de pasarelas vs SPEI y genera mensajes o fichas de cobro por WhatsApp gratis y sin registro. By Xiknal.",
+    "Crea cobros con entrega protegida vía CoDi 0% (Pey.mx) sin registro y calcula tarifas freelance, retenciones RESICO/PFAE, IVA y comisiones de pasarelas vs SPEI en México. By Xiknal.",
   keywords: [
     "cómo cobrar",
+    "bóveda codi",
+    "cobrar con codi",
+    "pey.mx",
     "calculadora resico retenciones",
     "tarifa freelance méxico",
     "comisiones stripe mercado pago paypal spei",
-    "mensajes para cobrar por whatsapp",
     "xiknal",
   ],
   authors: [{ name: "Xiknal", url: "https://www.xiknal.com" }],
@@ -43,9 +45,9 @@ export const metadata: Metadata = {
     shortcut: "/icon-xiknal.svg",
   },
   openGraph: {
-    title: "ComoCobrar.com — Calcula cuánto cobrar y pide tu pago sin incomodidad",
+    title: "ComoCobrar.com — Bóveda CoDi 0% y Calculadoras para Cobrar en México",
     description:
-      "Calculadoras fiscales para México, comparador SPEI 0% y kit gratuito de mensajes y fichas visuales para WhatsApp. Sin registro ni servidores externos.",
+      "Calculadoras fiscales para México (RESICO, PFAE, SPEI 0%, USD) y Bóveda de Entregables con cobro CoDi sin comisiones vía Pey.mx, sin crear cuenta.",
     url: siteUrl,
     siteName: "ComoCobrar.com",
     locale: "es_MX",
@@ -53,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ComoCobrar.com — Herramientas gratuitas para cobrar bien en México",
+    title: "ComoCobrar.com — Bóveda CoDi 0% y Calculadoras para Cobrar en México",
     description:
-      "Tarifas freelance, RESICO, comparador SPEI 0% y kit anti-incomodidad para WhatsApp. By Xiknal.",
+      "Cobra entregables por CoDi 0% con Pey.mx sin registro y calcula tarifas freelance, RESICO, retenciones y SPEI vs pasarelas. By Xiknal.",
   },
   robots: {
     index: true,
@@ -85,7 +87,7 @@ const jsonLd = {
       name: "ComoCobrar.com",
       url: siteUrl,
       description:
-        "Suite gratuita de calculadoras fiscales, tarifas freelance, comparador SPEI y herramientas de cobro por WhatsApp para México.",
+        "Suite gratuita para cobrar en México: calculadoras fiscales (RESICO/PFAE, tarifas, pasarelas vs SPEI 0%, USD) y Bóveda de Entregables con cobro CoDi 0% vía Pey.mx.",
       applicationCategory: "BusinessApplication",
       operatingSystem: "All",
       inLanguage: "es-MX",

@@ -1,12 +1,12 @@
 # Product Requirements Document (PRD): ComoCobrar.com
 
-|Metadatos del Documento|Detalle|
-|---|---|
-|**Producto**|ComoCobrar.com|
-|**Ecosistema / Relación**|Herramienta gratuita *Top-of-Funnel* (TOFU / Lead Magnet PLG) de la familia **Xiknal**|
-|**Mercado Inicial**|México (Fase 1) → Hispanoamérica (Fase 2)|
-|**Modelo de Negocio**|Híbrido: Monetización por tráfico (Google AdSense UX-Safe) + Derivación PLG hacia **CotizaGratis.com** y **Xiknal.com**|
-|**Plataforma**|Web App *Mobile-First* / Next.js `16.5.0` App Router (*Local-First* para calculadoras + Serverless transaccional para Bóveda CoDi sin cuentas)|
+| Metadatos del Documento | Detalle |
+| --- | --- |
+| **Producto** | ComoCobrar.com |
+| **Ecosistema / Relación** | Herramienta gratuita *Top-of-Funnel* (TOFU / Lead Magnet PLG) de la familia **Xiknal** |
+| **Mercado Inicial** | México (Fase 1) → Hispanoamérica (Fase 2) |
+| **Modelo de Negocio** | Híbrido: Monetización por tráfico (Google AdSense UX-Safe) + Derivación PLG hacia **CotizaGratis.com** y **Xiknal.com** |
+| **Plataforma** | Web App *Mobile-First* / Next.js `16.5.0` App Router (*Local-First* para calculadoras + Serverless transaccional para Bóveda CoDi sin cuentas) |
 
 ---
 
@@ -18,12 +18,12 @@ Mientras que **CotizaGratis.com** resuelve la creación inmediata de una cotizac
 
 ### Fronteras de la Familia Xiknal (Cero Solapamiento)
 
-|Propiedad|Etapa del Funnel|Pregunta que Resuelve|Límite de Responsabilidad|
-|---|---|---|---|
-|**`comocobrar.com`**|**TOFU + Entrega Inmediata** (Descubrimiento, claridad y cobro puntual)|*"¿Cuánto debo cobrar y cómo cobro o entrego un archivo sin perder comisiones?"*|Calculadoras de tarifas/impuestos/comisiones, Bóveda de Entregables con cobro CoDi `0%` vía `pey.mx` (`/nuevo`, `/p/[slug]`, `/demo`) sin registro, kit WhatsApp y guías SEO. No genera PDFs de cotización, ni administra cuentas, contratos SHA-256 o CFDI 4.0.|
-|**`cotizagratis.com`**|**MOFU** (Acción transaccional inmediata)|*"Ya sé cuánto cobrar, necesito mandar una cotización PDF ya."* |Generador local-first de cotizaciones PDF en menos de 90s. Delega las calculadoras fiscales y de tarifas a `comocobrar.com`.|
-|**`xiknal.com` / `app.xiknal.com`**|**Core OS** (Cierre, cobro y retención)|*"Quiero propuesta interactiva, firma legal, cobro SPEI 0% / tarjeta y factura CFDI 4.0."* |Núcleo operativo con SSO (`.xiknal.com`), contratos SHA-256, pagos multi-canal y timbrado SAT automático.|
-|**`scrapista.com` / `revisa.lat`**|**Outbound B2B** (Prospección)|*"¿A qué negocios locales puedo venderles mis servicios?"*|Prospección geoespacial y auditorías web que envían prospectos a Xiknal vía `api.xiknal.com`.|
+| Propiedad | Etapa del Funnel | Pregunta que Resuelve | Límite de Responsabilidad |
+| --- | --- | --- | --- |
+| **`comocobrar.com`** | **TOFU + Entrega Inmediata** (Descubrimiento, claridad y cobro puntual) | *"¿Cuánto debo cobrar y cómo cobro o entrego un archivo sin perder comisiones?"* | Calculadoras de tarifas/impuestos/comisiones, Bóveda de Entregables con cobro CoDi `0%` vía `pey.mx` (`/nuevo`, `/p/[slug]`, `/demo`) sin registro, kit WhatsApp y guías SEO. No genera PDFs de cotización, ni administra cuentas, contratos SHA-256 o CFDI 4.0. |
+| **`cotizagratis.com`** | **MOFU** (Acción transaccional inmediata) | *"Ya sé cuánto cobrar, necesito mandar una cotización PDF ya."* | Generador local-first de cotizaciones PDF en menos de 90s. Delega las calculadoras fiscales y de tarifas a `comocobrar.com`. |
+| **`xiknal.com` / `app.xiknal.com`** | **Core OS** (Cierre, cobro y retención) | *"Quiero propuesta interactiva, firma legal, cobro SPEI 0% / tarjeta y factura CFDI 4.0."* | Núcleo operativo con SSO (`.xiknal.com`), contratos SHA-256, pagos multi-canal y timbrado SAT automático. |
+| **`scrapista.com` / `revisa.lat`** | **Outbound B2B** (Prospección) | *"¿A qué negocios locales puedo venderles mis servicios?"* | Prospección geoespacial y auditorías web que envían prospectos a Xiknal vía `api.xiknal.com`. |
 
 ---
 
@@ -40,12 +40,12 @@ Mientras que **CotizaGratis.com** resuelve la creación inmediata de una cotizac
 
 ## 3. Perfiles de Usuario (Target Personas — Fase 1 México)
 
-|Perfil|Dolor Principal|Uso en ComoCobrar.com|Siguiente Paso en el Ecosistema|
-|---|---|---|---|
-|**1. Freelancer Creativo / Digital (RESICO o iniciando)**|No sabe calcular cuánto cobrar por hora o proyecto sin perder margen; duda si cobrar con IVA o cuánto retienen.|Usa la Calculadora de Tarifa Freelance, lee guías por oficio (*diseño gráfico*, *desarrollo web*) y usa mensajes de anticipo.|Pasa el precio calculado a **CotizaGratis.com** en 1 clic para enviar cotización formal.|
-|**2. Consultor / Profesionista que Factura a Empresas (Personas Morales)**|Se confunde con el cálculo inverso de retención de ISR (`1.25%` RESICO o `10%` PFAE) y `2/3` de IVA (`10.6667%`) y termina cobrando menos de lo esperado.|Usa la Calculadora Fiscal Bruto ↔ Neto y Gross-Up para saber cuánto facturar y cuánto cae en banco.|Entra a **Xiknal.com** para automatizar cobro y timbrado **CFDI 4.0** con retenciones sin portal del SAT.|
-|**3. Prestador de Servicios / Oficios por WhatsApp**|Le da pena pedir el anticipo o recordar una deuda vencida por WhatsApp; manda su CLABE en texto plano sin formato profesional.|Genera mensajes listos para enviar y descarga una **Ficha Visual de Cobro (PNG)** limpia con su CLABE y concepto.|Evoluciona a **Xiknal.com** cuando quiere contratos digitales y links de pago SPEI/tarjeta.|
-|**4. Exportador de Servicios Digitales (USD desde México)**|Pierde dinero entre tipo de cambio, comisiones de PayPal/Wise/SWIFT y desconoce cuándo aplica tasa `0%` de IVA.|Usa la Calculadora de Cobro en USD y el Comparador de Comisiones de Pasarelas.|Usa **CotizaGratis.com** / **Xiknal.com** para emitir cotizaciones y *Commercial Invoices* en USD.|
+| Perfil | Dolor Principal | Uso en ComoCobrar.com | Siguiente Paso en el Ecosistema |
+| --- | --- | --- | --- |
+| **1. Freelancer Creativo / Digital (RESICO o iniciando)** | No sabe calcular cuánto cobrar por hora o proyecto sin perder margen; duda si cobrar con IVA o cuánto retienen. | Usa la Calculadora de Tarifa Freelance, lee guías por oficio (*diseño gráfico*, *desarrollo web*) y usa mensajes de anticipo. | Pasa el precio calculado a **CotizaGratis.com** en 1 clic para enviar cotización formal. |
+| **2. Consultor / Profesionista que Factura a Empresas (Personas Morales)** | Se confunde con el cálculo inverso de retención de ISR (`1.25%` RESICO o `10%` PFAE) y `2/3` de IVA (`10.6667%`) y termina cobrando menos de lo esperado. | Usa la Calculadora Fiscal Bruto ↔ Neto y Gross-Up para saber cuánto facturar y cuánto cae en banco. | Entra a **Xiknal.com** para automatizar cobro y timbrado **CFDI 4.0** con retenciones sin portal del SAT. |
+| **3. Prestador de Servicios / Oficios por WhatsApp** | Le da pena pedir el anticipo o recordar una deuda vencida por WhatsApp; manda su CLABE en texto plano sin formato profesional. | Genera mensajes listos para enviar y descarga una **Ficha Visual de Cobro (PNG)** limpia con su CLABE y concepto. | Evoluciona a **Xiknal.com** cuando quiere contratos digitales y links de pago SPEI/tarjeta. |
+| **4. Exportador de Servicios Digitales (USD desde México)** | Pierde dinero entre tipo de cambio, comisiones de PayPal/Wise/SWIFT y desconoce cuándo aplica tasa `0%` de IVA. | Usa la Calculadora de Cobro en USD y el Comparador de Comisiones de Pasarelas. | Usa **CotizaGratis.com** / **Xiknal.com** para emitir cotizaciones y *Commercial Invoices* en USD. |
 
 ---
 
@@ -186,18 +186,18 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
 
 ## 7. Estrategia de Monetización UX-Safe (AdSense vs. Conversión PLG)
 
-|Zona de Pantalla|Regla Publicitaria|Prioridad Visual|
-|---|---|---|
-|**Cabecera y área interactiva de calculadoras / ficha**|Cero anuncios dentro de formularios o botones de acción para evitar clics accidentales y pérdida de confianza.|Herramienta + CTA hacia `CotizaGratis` / `Xiknal`.|
-|**Debajo del resultado de calculadora o generador**|Máximo 1 slot reservado con `min-height` fijo (`CLS = 0`) por debajo del bloque de resultado y CTA nativo.|Primero el CTA de valor del ecosistema; debajo el bloque AdSense.|
-|**Guías SEO `/como-cobrar/[slug]`**|Slots limpios entre secciones editoriales (debajo del primer bloque de contenido y antes de FAQs) con carga asíncrona diferida.|Contenido útil + herramienta incrustada arriba del pliegue.|
+| Zona de Pantalla | Regla Publicitaria | Prioridad Visual |
+| --- | --- | --- |
+| **Cabecera y área interactiva de calculadoras / ficha** | Cero anuncios dentro de formularios o botones de acción para evitar clics accidentales y pérdida de confianza. | Herramienta + CTA hacia `CotizaGratis` / `Xiknal`. |
+| **Debajo del resultado de calculadora o generador** | Máximo 1 slot reservado con `min-height` fijo (`CLS = 0`) por debajo del bloque de resultado y CTA nativo. | Primero el CTA de valor del ecosistema; debajo el bloque AdSense. |
+| **Guías SEO `/como-cobrar/[slug]`** | Slots limpios entre secciones editoriales (debajo del primer bloque de contenido y antes de FAQs) con carga asíncrona diferida. | Contenido útil + herramienta incrustada arriba del pliegue. |
 
 ---
 
 ## 8. Privacidad, Cumplimiento LFPDPPP y Aviso Legal
 
 1. **Separación de Privacidad (*Zero-PII* en calculadoras vs. almacenamiento mínimo en Bóveda CoDi):**
-   - **Calculadoras y futuro Kit WhatsApp:** 100% *Local-First* en navegador; no transmiten ni almacenan nombres de clientes, montos ni CLABEs en servidor. Cualquier persistencia de conveniencia vive en `localStorage` con borrado explícito.
+   - **Calculadoras y Kit WhatsApp (`/calculadoras/*`, `/herramientas/*`):** 100% *Local-First* en navegador; no transmiten ni almacenan nombres de clientes, montos ni CLABEs en servidor. Cualquier persistencia de conveniencia vive en `localStorage` con borrado explícito.
    - **Bóveda CoDi (`/nuevo`, `/p/[slug]`):** Únicamente persiste en **Neon Postgres** y **Vercel Blob Private Store** los metadatos mínimos del cobro y el entregable protegido; nunca expone `storage_path`, `target_url` ni `manage_token` antes de confirmarse el pago por webhook firmado.
 2. **Transparencia Orientativa:** Todas las calculadoras muestran la fecha/año de tasas de referencia y aclaran que los cálculos fiscales (RESICO, PFAE, IVA, retenciones) y guías sobre pagarés son **informativos/orientativos** y no sustituyen asesoría contable o legal personalizada.
 3. **Consentimiento y Cookies:** Compatibilidad con Google Consent Mode v2 para bloques de AdSense y página `/terminos-y-privacidad` obligatoria desde el lanzamiento.
@@ -206,13 +206,13 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
 
 ## 9. Métricas de Éxito (KPIs — Mes 1 a 6)
 
-|Categoría|Métrica (KPI)|Objetivo Inicial|
-|---|---|---|
-|**Adquisición (SEO)**|Visitas orgánicas mensuales en `/como-cobrar/*` y `/calculadoras/*`|Crecimiento >= 25% MoM desde el mes 2 tras indexación.|
-|**Activación (Producto)**|*Tool Completion Rate* (usuarios que calculan, copian mensaje o descargan ficha PNG)|Mayor al 55% en herramientas interactivas.|
-|**Puente a CotizaGratis**|CTR en *"Crear cotización en CotizaGratis"* desde calculadoras y guías|Entre 8% y 15% de los cálculos completados.|
-|**Puente a Xiknal (North Star)**|CTR hacia `xiknal.com` (waitlist / registro) con atribución `utm_source=comocobrar`|Entre 3% y 6% de usuarios activos en herramientas clave.|
-|**Salud Técnica**|Core Web Vitals en móvil y escritorio|Rendimiento >= 95, CLS = 0, Accesibilidad 100.|
+| Categoría | Métrica (KPI) | Objetivo Inicial |
+| --- | --- | --- |
+| **Adquisición (SEO)** | Visitas orgánicas mensuales en `/como-cobrar/*` y `/calculadoras/*` | Crecimiento >= 25% MoM desde el mes 2 tras indexación. |
+| **Activación (Producto)** | *Tool Completion Rate* (usuarios que calculan, copian mensaje o descargan ficha PNG) | Mayor al 55% en herramientas interactivas. |
+| **Puente a CotizaGratis** | CTR en *"Crear cotización en CotizaGratis"* desde calculadoras y guías | Entre 8% y 15% de los cálculos completados. |
+| **Puente a Xiknal (North Star)** | CTR hacia `xiknal.com` (waitlist / registro) con atribución `utm_source=comocobrar` | Entre 3% y 6% de usuarios activos en herramientas clave. |
+| **Salud Técnica** | Core Web Vitals en móvil y escritorio | Rendimiento >= 95, CLS = 0, Accesibilidad 100. |
 
 ---
 
@@ -225,9 +225,10 @@ Para proteger el foco, el presupuesto de ingeniería y la arquitectura limpia de
 2. **Fase 1B — Bóveda CoDi `0%` con Pey.mx / Hackathon `pey.build` (Completada):**
    - Integración de Neon Postgres, Vercel Blob Private Store y API CoDi de Pey.mx con verificación *Standard Webhooks* (`/nuevo`, `/p/[slug]`, `/demo`).
    - Despliegue productivo en dominio propio `https://comocobrar.com`.
-3. **Fase 2 — Kit WhatsApp, Hub pSEO y Monetización (En curso):**
-   - Publicación del Kit WhatsApp (`/herramientas/mensajes-cobro-whatsapp` y `/herramientas/ficha-visual-cobro`).
+3. **Fase 1C — Kit Anti-Incomodidad WhatsApp (Completada):**
+   - Publicación del Kit WhatsApp (`/herramientas/mensajes-cobro-whatsapp` con 18 plantillas y `/herramientas/ficha-visual-cobro` con validación CLABE Banxico y exportación PNG `1080×1350` en Canvas 2D).
+4. **Fase 2 — Hub pSEO y Monetización (En curso):**
    - Publicación de las 12 guías iniciales `/como-cobrar/[slug]` con Schema.org (`WebApplication`, `HowTo`, `FAQPage`, `BreadcrumbList`) y activación de Google AdSense UX-Safe (`CLS = 0`).
    - Cierre de pre-llenado en `CotizaGratis` y preservación de UTMs en `Xiknal`.
-4. **Fase 3 — Expansión a Hispanoamérica:**
+5. **Fase 3 — Expansión a Hispanoamérica:**
    - Localización progresiva de calculadoras, monedas, impuestos locales (Colombia, Argentina, Chile, Perú, España) y guías regionales alineadas con las fases internacionales de `Xiknal` y `CotizaGratis`.

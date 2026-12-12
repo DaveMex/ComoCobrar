@@ -52,6 +52,16 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
     optimizePackageImports: ["lucide-react"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.comocobrar.com" }],
+        destination: "https://comocobrar.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

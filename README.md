@@ -4,8 +4,8 @@
 > *Una herramienta gratuita de la familia [Xiknal.com](https://www.xiknal.com) (by Xiknal).*
 
 [![Live](https://img.shields.io/badge/Live-comocobrar.com-16A34A.svg)](https://comocobrar.com)
-[![Target](https://img.shields.io/badge/Target-M%C3%A9xico%20%7C%20LatAm-success.svg)](#)
-[![Architecture](https://img.shields.io/badge/Architecture-Local--First%20%2B%20B%C3%B3veda%20CoDi%200%25-0D1117.svg)](#)
+![Target](https://img.shields.io/badge/Target-M%C3%A9xico%20%7C%20LatAm-success.svg)
+![Architecture](https://img.shields.io/badge/Architecture-Local--First%20%2B%20B%C3%B3veda%20CoDi%200%25-0D1117.svg)
 
 ---
 
@@ -13,7 +13,7 @@
 
 **ComoCobrar.com** es la propiedad *Top-of-Funnel* (TOFU) del ecosistema **Xiknal**, diseñada para resolver sin registro y en menos de 30 segundos qué monto cobrar, cómo absorber o trasladar retenciones y cómo entregar o cobrar un trabajo al instante con **CoDi `0%` comisión**:
 
-- **ComoCobrar.com (*¿Cuánto y cómo cobrar?*):** Calculadoras fiscales/tarifas *Local-First* + **Bóveda de Entregables con Cobro CoDi (`pey.mx`)** (`/nuevo`, `/p/[slug]`, `/demo`) sin registro previo + futuro Kit WhatsApp y Hub SEO.
+- **ComoCobrar.com (*¿Cuánto y cómo cobrar?*):** Calculadoras fiscales/tarifas *Local-First* + **Kit Anti-Incomodidad WhatsApp** (`/herramientas/*`) + **Bóveda de Entregables con Cobro CoDi (`pey.mx`)** (`/nuevo`, `/p/[slug]`, `/demo`) sin registro previo + futuro Hub SEO.
 - **CotizaGratis.com (*Ya sé cuánto cobrar*):** Convierte el monto calculado en una cotización PDF vectorial en menos de 90 segundos, sin solapamiento funcional.
 - **Xiknal.com (*Quiero cerrar y cobrar en serio*):** Sistema operativo integral con propuestas interactivas, contratos digitales SHA-256, conciliación SPEI/tarjeta y timbrado CFDI 4.0 automático.
 
@@ -30,8 +30,10 @@
    - [`/nuevo`](https://comocobrar.com/nuevo): Crea un cobro con o sin entregable (archivo en almacenamiento privado con vista previa con marca de agua o URL oculta) sin crear cuenta.
    - [`/p/[slug]`](https://comocobrar.com/p/[slug]): Bóveda pública para el cliente con desglose fiscal transparente, generación de QR CoDi o envío de notificación Push CoDi vía **Pey.mx**, verificación criptográfica por webhook (*Standard Webhooks*) y desbloqueo automático del archivo o enlace tras confirmarse el pago.
    - [`/demo`](https://comocobrar.com/demo): Demo interactivo de `$1.00 MXN` con entregable de muestra y reinicio rápido para pruebas reales en producción.
-3. **Siguientes Sprints (En Roadmap):**
-   - **Kit Anti-Incomodidad WhatsApp (Sprint 3):** Generador de mensajes (`6` escenarios × `3` tonos) y Ficha Visual PNG en Canvas 2D.
+3. **Kit Anti-Incomodidad para Cobrar por WhatsApp (`Local-First` — Implementado):**
+   - [`/herramientas/mensajes-cobro-whatsapp`](https://comocobrar.com/herramientas/mensajes-cobro-whatsapp): `18` plantillas editables (`6` escenarios × `3` tonos) para WhatsApp (`wa.me`) y correo electrónico.
+   - [`/herramientas/ficha-visual-cobro`](https://comocobrar.com/herramientas/ficha-visual-cobro): Ficha Visual de Cobro en PNG (`1080×1350` Canvas 2D) con validación Banxico de CLABE (18 dígitos), persistencia local opcional y Web Share API.
+4. **Siguientes Sprints (En Roadmap):**
    - **Hub SEO Programático `/como-cobrar/[slug]` (Sprint 5):** `12` guías iniciales sincronizadas con `CotizaGratis.com` + slots AdSense UX-Safe.
 
 ---
@@ -68,17 +70,21 @@ ComoCobrar/
 │   │   ├── api/webhooks/pey/             # Receptor Standard Webhooks de Pey.mx
 │   │   ├── calculadoras/                 # 4 calculadoras Local-First para México
 │   │   ├── demo/                         # Lanzador del demo CoDi $1.00 MXN
+│   │   ├── herramientas/                 # Kit WhatsApp (mensajes-cobro-whatsapp y ficha-visual-cobro)
 │   │   ├── nuevo/                        # Creador de bóveda de cobro CoDi
 │   │   ├── p/[slug]/                     # Página pública de pago y desbloqueo de entregable
 │   │   └── terminos-y-privacidad/        # Aviso legal y privacidad LFPDPPP
 │   ├── components/
 │   │   ├── calculators/                  # Componentes interactivos de calculadoras y CTA bar
+│   │   ├── tools/                        # Componentes del Kit WhatsApp y shell compartido
 │   │   ├── vault/                        # Formularios y vista cliente de Bóveda CoDi
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
 │   │   └── XiknalIcon.tsx                # Isotipo SVG React (default #16A34A)
 │   └── lib/
 │       ├── calculators/                  # Motor matemático MX (tarifa, RESICO/PFAE, pasarelas, USD)
+│       ├── canvas/                       # Validación CLABE Banxico y render PNG 2x (Canvas 2D)
+│       ├── whatsapp/                     # Motor de 18 plantillas WhatsApp y deep links wa.me
 │       ├── db.ts                         # Cliente Neon Serverless y consultas transaccionales
 │       ├── ecosystem.ts                  # Builders UTM y pre-llenado hacia Xiknal y CotizaGratis
 │       ├── pey-parser.ts                 # Parser y sanitización de conceptos/webhooks Pey.mx
@@ -88,7 +94,8 @@ ComoCobrar/
 │       └── watermark.ts                  # Generación de vista previa protegida con marca de agua
 ├── tests/
 │   ├── calculators.test.ts               # Pruebas unitarias del motor matemático MX
-│   └── vault-pey.test.ts                 # Pruebas de parsing/sanitización CoDi y Pey.mx
+│   ├── vault-pey.test.ts                 # Pruebas de parsing/sanitización CoDi y Pey.mx
+│   └── whatsapp-kit.test.ts              # Pruebas del Kit WhatsApp (18 plantillas, CLABE, wa.me)
 ├── .env.example                          # Plantilla de variables de entorno
 ├── PRD ComoCobrar.md                     # Documento maestro de Requisitos de Producto
 └── README.md                             # Este archivo

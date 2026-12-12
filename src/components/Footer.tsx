@@ -41,13 +41,29 @@ export function Footer() {
           </h2>
           <ul className="space-y-2 text-sm text-[#475569]">
             <li>
+              <Link href="/nuevo" className="transition-colors hover:text-[#0D1117]">
+                Bóveda de entregables CoDi 0%
+              </Link>
+            </li>
+            <li>
               <Link href="/#calculadoras" className="transition-colors hover:text-[#0D1117]">
                 Calculadoras fiscales y de tarifas
               </Link>
             </li>
             <li>
-              <Link href="/#kit-whatsapp" className="transition-colors hover:text-[#0D1117]">
-                Kit de cobro por WhatsApp
+              <Link
+                href="/herramientas/mensajes-cobro-whatsapp"
+                className="transition-colors hover:text-[#0D1117]"
+              >
+                Mensajes de cobro WhatsApp
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/herramientas/ficha-visual-cobro"
+                className="transition-colors hover:text-[#0D1117]"
+              >
+                Ficha visual de cobro (PNG)
               </Link>
             </li>
             <li>
