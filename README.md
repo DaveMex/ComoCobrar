@@ -33,8 +33,9 @@
 3. **Kit Anti-Incomodidad para Cobrar por WhatsApp (`Local-First` — Implementado):**
    - [`/herramientas/mensajes-cobro-whatsapp`](https://comocobrar.com/herramientas/mensajes-cobro-whatsapp): `18` plantillas editables (`6` escenarios × `3` tonos) para WhatsApp (`wa.me`) y correo electrónico.
    - [`/herramientas/ficha-visual-cobro`](https://comocobrar.com/herramientas/ficha-visual-cobro): Ficha Visual de Cobro en PNG (`1080×1350` Canvas 2D) con validación Banxico de CLABE (18 dígitos), persistencia local opcional y Web Share API.
-4. **Siguiente Sprint (Sprint 5 — PLG y Confianza E-E-A-T):**
-   - **Hub SEO Programático `/como-cobrar/[slug]`:** `12` guías iniciales sincronizadas con `CotizaGratis.com` enfocadas a conversión directa (Bóveda CoDi, CotizaGratis y Xiknal), más página institucional `/acerca` y afiliados USD opcionales (modelo 100% libre de anuncios display).
+4. **Hub SEO Programático PLG `/como-cobrar/[slug]` y Confianza E-E-A-T (Implementado):**
+   - **12 guías prácticas iniciales** (`6` de oficios sincronizadas 1:1 con `CotizaGratis.com` + `6` situacionales para México) generadas estáticamente (`SSG`) con herramienta interactiva incrustada *above the fold*, `HowTo`/`FAQPage` JSON-LD y triple puente PLG (`/nuevo`, `CotizaGratis.com`, `Xiknal.com`), modelo **100% libre de anuncios display**.
+   - Página institucional [`/acerca`](https://comocobrar.com/acerca) (metodología fiscal MX, identidad Xiknal Digital y transparencia Zero-Ads) + soporte opcional para afiliados USD contextuales (`Wise`/`Payoneer`).
 
 ---
 
@@ -65,10 +66,12 @@ ComoCobrar/
 │   └── init-db.mjs                       # Inicializador idempotente del esquema en Neon
 ├── src/
 │   ├── app/
+│   │   ├── acerca/                       # Identidad editorial Xiknal, metodología y Zero-Ads E-E-A-T
 │   │   ├── api/charges/                  # Creación, pago CoDi QR/Push, status, preview y descarga
 │   │   ├── api/demo/reset/               # Reinicio del cobro demo $1.00 MXN
 │   │   ├── api/webhooks/pey/             # Receptor Standard Webhooks de Pey.mx
 │   │   ├── calculadoras/                 # 4 calculadoras Local-First para México
+│   │   ├── como-cobrar/[slug]/           # Hub SEO: 12 guías prácticas SSG con herramienta incrustada
 │   │   ├── demo/                         # Lanzador del demo CoDi $1.00 MXN
 │   │   ├── herramientas/                 # Kit WhatsApp (mensajes-cobro-whatsapp y ficha-visual-cobro)
 │   │   ├── nuevo/                        # Creador de bóveda de cobro CoDi
@@ -76,6 +79,7 @@ ComoCobrar/
 │   │   └── terminos-y-privacidad/        # Aviso legal y privacidad LFPDPPP
 │   ├── components/
 │   │   ├── calculators/                  # Componentes interactivos de calculadoras y CTA bar
+│   │   ├── guides/                       # Wrapper de herramientas incrustadas en guías pSEO
 │   │   ├── tools/                        # Componentes del Kit WhatsApp y shell compartido
 │   │   ├── vault/                        # Formularios y vista cliente de Bóveda CoDi
 │   │   ├── Footer.tsx
@@ -87,6 +91,7 @@ ComoCobrar/
 │       ├── whatsapp/                     # Motor de 18 plantillas WhatsApp y deep links wa.me
 │       ├── db.ts                         # Cliente Neon Serverless y consultas transaccionales
 │       ├── ecosystem.ts                  # Builders UTM y pre-llenado hacia Xiknal y CotizaGratis
+│       ├── guides/                       # Catálogo tipado de 12 guías pSEO MX (oficios + situacionales)
 │       ├── pey-parser.ts                 # Parser y sanitización de conceptos/webhooks Pey.mx
 │       ├── pey.ts                        # Cliente Pey.mx CoDi y verificación Standard Webhooks
 │       ├── vault-types.ts                # Contratos y sanitización de vista pública
@@ -95,6 +100,7 @@ ComoCobrar/
 ├── tests/
 │   ├── calculators.test.ts               # Pruebas unitarias del motor matemático MX
 │   ├── ecosystem.test.ts                 # Pruebas de puentes sin PII hacia CotizaGratis/Xiknal
+│   ├── guides.test.ts                    # Validación del catálogo pSEO de 12 guías
 │   ├── vault-pey.test.ts                 # Pruebas de parsing/sanitización CoDi y Pey.mx
 │   └── whatsapp-kit.test.ts              # Pruebas del Kit WhatsApp (18 plantillas, CLABE, wa.me)
 ├── .env.example                          # Plantilla de variables de entorno

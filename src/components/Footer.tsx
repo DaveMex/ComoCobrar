@@ -72,6 +72,19 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link
+                href="/como-cobrar/por-spei-sin-comisiones"
+                className="transition-colors hover:text-[#0D1117]"
+              >
+                Guía de pagos SPEI 0%
+              </Link>
+            </li>
+            <li>
+              <Link href="/acerca" className="transition-colors hover:text-[#0D1117]">
+                Acerca de y metodología
+              </Link>
+            </li>
+            <li>
               <Link href="/terminos-y-privacidad" className="transition-colors hover:text-[#0D1117]">
                 Términos y privacidad
               </Link>

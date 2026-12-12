@@ -27,8 +27,8 @@ gantt
     Prefill CotizaGratis & Triggers Xiknal           :done, s7, after s6, 1d
     CSP Estricta Zero-Ads & Privacidad LFPDPPP       :done, s8, after s7, 1d
     section Sprint 5: Hub pSEO PLG y Confianza
-    12 Guías PLG + Página /acerca (E-E-A-T)          :s9, after s8, 4d
-    Afiliados USD Opcionales & Auditoría CWV         :s10, after s9, 2d
+    12 Guías PLG + Página /acerca (E-E-A-T)          :done, s9, after s8, 1d
+    Afiliados USD Opcionales & Sitemap Completo      :done, s10, after s9, 1d
 ```
 
 ---
@@ -73,10 +73,10 @@ gantt
 
 ### Sprint 5: Hub SEO Programático PLG (`/como-cobrar/[slug]`), E-E-A-T y Cierre
 
-- [ ] Definir catálogo tipado para las **12 guías iniciales** (`6` oficios sincronizados 1:1 con `CotizaGratis` + `6` situacionales MX, incluyendo `/como-cobrar/por-spei-sin-comisiones`) orientadas a conversión PLG con herramienta incrustada *above the fold* y triple puente (`/nuevo` CoDi `0%` → `CotizaGratis` → `Xiknal`).
-- [ ] Crear página institucional **`/acerca`** (identidad editorial Xiknal Digital, metodología de cálculos fiscales MX y modelo 100% libre de anuncios display para fortalecer señales E-E-A-T en temática financiera).
-- [ ] Agregar soporte opcional de afiliados contextuales no competidores (`NEXT_PUBLIC_AFFILIATE_WISE_URL`, `NEXT_PUBLIC_AFFILIATE_PAYONEER_URL`) en `/calculadoras/cobrar-en-dolares` y `/como-cobrar/en-dolares-desde-mexico`, sin banners ni scripts de rastreo externos.
-- [ ] Actualizar `src/app/sitemap.ts` dinámicamente con las 12 guías y `/acerca`, emitir datos estructurados JSON-LD (`HowTo`, `FAQPage`, `BreadcrumbList`) y ejecutar auditoría Lighthouse (Desktop 100 / Móvil >= 95, `CLS = 0`, Accesibilidad 100) sobre `https://comocobrar.com`.
+- [x] Definir catálogo tipado para las **12 guías iniciales** (`src/lib/guides/catalog.ts`: `6` oficios sincronizados 1:1 con `CotizaGratis` + `6` situacionales MX, incluyendo `/como-cobrar/por-spei-sin-comisiones`), orientadas a conversión PLG con herramienta incrustada *above the fold* (`src/components/guides/GuideEmbeddedTool.tsx`) y triple puente (`/nuevo` CoDi `0%` → `CotizaGratis` → `Xiknal`).
+- [x] Crear página institucional **`/acerca`** (`src/app/acerca/page.tsx`) con identidad editorial Xiknal Digital, metodología de cálculos fiscales MX y transparencia del modelo 100% libre de anuncios display para fortalecer señales E-E-A-T en temática financiera.
+- [x] Agregar soporte opcional de afiliados contextuales no competidores (`NEXT_PUBLIC_AFFILIATE_WISE_URL`, `NEXT_PUBLIC_AFFILIATE_PAYONEER_URL`) en `UsdCollectionCalculator.tsx` (`/calculadoras/cobrar-en-dolares` y `/como-cobrar/en-dolares-desde-mexico`), sin banners ni scripts de rastreo externos.
+- [x] Actualizar `src/app/sitemap.ts` dinámicamente con las 12 guías y `/acerca`, emitir datos estructurados JSON-LD (`HowTo`, `FAQPage`, `BreadcrumbList` en `/como-cobrar/[slug]` y `AboutPage` en `/acerca`), enlazar todas las guías en Home/Footer y verificar con pruebas unitarias (`tests/guides.test.ts`).
 
 ---
 

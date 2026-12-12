@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useMemo, useState } from "react";
-import { CheckCircle2, RotateCcw } from "lucide-react";
+import { CheckCircle2, ExternalLink, RotateCcw } from "lucide-react";
 import {
   calculateUsdCollection,
   DEFAULT_USD_CHANNELS,
@@ -27,6 +27,20 @@ const EXPORT_CHECKLIST = [
   "El pago debe provenir de una cuenta bancaria en el extranjero o institución financiera fuera de México.",
   "En tu factura CFDI 4.0 (o Commercial Invoice) utiliza RFC genérico extranjero XEXX010101000 con objeto de impuesto 02 y tasa 0% IVA.",
 ] as const;
+
+function getSafeExternalUrl(raw?: string): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+const WISE_AFFILIATE_URL = getSafeExternalUrl(process.env.NEXT_PUBLIC_AFFILIATE_WISE_URL);
+const PAYONEER_AFFILIATE_URL = getSafeExternalUrl(process.env.NEXT_PUBLIC_AFFILIATE_PAYONEER_URL);
 
 export function UsdCollectionCalculator({ initialAmountUsd = 1500 }: UsdCollectionCalculatorProps) {
   const baseId = useId();
@@ -310,6 +324,42 @@ export function UsdCollectionCalculator({ initialAmountUsd = 1500 }: UsdCollecti
               ))}
             </ul>
           </div>
+
+          {(WISE_AFFILIATE_URL || PAYONEER_AFFILIATE_URL) && (
+            <div className="mt-5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-4">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                Cuentas receptoras USD recomendadas (enlace contextual)
+              </span>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {WISE_AFFILIATE_URL && (
+                  <a
+                    href={WISE_AFFILIATE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0D1117] transition-colors hover:border-[#0D1117]"
+                  >
+                    <span>Abrir cuenta USD en Wise</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[#64748b]" aria-hidden="true" />
+                  </a>
+                )}
+                {PAYONEER_AFFILIATE_URL && (
+                  <a
+                    href={PAYONEER_AFFILIATE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0D1117] transition-colors hover:border-[#0D1117]"
+                  >
+                    <span>Abrir cuenta USD en Payoneer</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[#64748b]" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+              <p className="mt-2 text-[11px] text-[#64748b]">
+                Enlaces de referido opcionales para recibir USD desde México con menor spread
+                cambiario; sin rastreadores externos.
+              </p>
+            </div>
+          )}
         </div>
 
         <EcosystemCtaBar

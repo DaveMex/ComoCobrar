@@ -230,9 +230,9 @@ Para proteger la confianza financiera del usuario y evitar fugar tráfico cualif
    - Despliegue productivo en dominio propio `https://comocobrar.com`.
 3. **Fase 1C — Kit Anti-Incomodidad WhatsApp (Completada):**
    - Publicación del Kit WhatsApp (`/herramientas/mensajes-cobro-whatsapp` con 18 plantillas y `/herramientas/ficha-visual-cobro` con validación CLABE Banxico y exportación PNG `1080×1350` en Canvas 2D).
-4. **Fase 2 — Hub pSEO PLG y Confianza E-E-A-T (Siguiente sprint):**
-   - Publicación de las 12 guías iniciales `/como-cobrar/[slug]` con Schema.org (`HowTo`, `FAQPage`, `BreadcrumbList`) orientadas 100% a conversión hacia Bóveda CoDi, CotizaGratis y Xiknal.
-   - Página institucional `/acerca` (identidad editorial Xiknal Digital, metodología de tasas MX y modelo libre de anuncios) + soporte opcional de afiliados contextuales no competidores en calculadora USD.
-   - Cierre de pre-llenado en `CotizaGratis` y preservación de UTMs en `Xiknal`.
+4. **Fase 2 — Hub pSEO PLG y Confianza E-E-A-T (Completada en ComoCobrar; pendiente cierre en repos hermanos):**
+   - Publicadas las 12 guías iniciales `/como-cobrar/[slug]` (`6` de oficios + `6` situacionales MX) con Schema.org (`HowTo`, `FAQPage`, `BreadcrumbList`) orientadas 100% a conversión hacia Bóveda CoDi, CotizaGratis y Xiknal.
+   - Publicada la página institucional `/acerca` (identidad editorial Xiknal Digital, metodología de tasas MX y modelo libre de anuncios) + soporte opcional de afiliados contextuales no competidores en calculadora USD.
+   - Pendiente en repos hermanos: lectura de pre-llenado en `CotizaGratis` (`QuoteContext.tsx`) y preservación de UTMs / link guía SPEI en `Xiknal`.
 5. **Fase 3 — Expansión a Hispanoamérica:**
    - Localización progresiva de calculadoras, monedas, impuestos locales (Colombia, Argentina, Chile, Perú, España) y guías regionales alineadas con las fases internacionales de `Xiknal` y `CotizaGratis`.

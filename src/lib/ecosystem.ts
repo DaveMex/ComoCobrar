@@ -1,7 +1,7 @@
 export type XiknalHandoffMode = "waitlist" | "direct";
 
 export interface BuildXiknalUrlParams {
-  utmMedium: "header" | "footer" | "tool" | "guide" | "modal" | "home";
+  utmMedium: "header" | "footer" | "tool" | "guide" | "modal" | "home" | "about";
   triggerId: string;
   regime?: "626" | "612" | "605";
 }

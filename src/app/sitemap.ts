@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next";
+import { GUIDES_CATALOG } from "@/lib/guides/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://comocobrar.com").replace(/\/$/, "");
-  const lastModified = new Date("2026-12-11T00:00:00.000Z");
+  const lastModified = new Date("2026-12-12T00:00:00.000Z");
+
+  const guideEntries: MetadataRoute.Sitemap = GUIDES_CATALOG.map((guide) => ({
+    url: `${siteUrl}/como-cobrar/${guide.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
 
   return [
     {
@@ -58,6 +66,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.85,
+    },
+    ...guideEntries,
+    {
+      url: `${siteUrl}/acerca`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
       url: `${siteUrl}/terminos-y-privacidad`,
