@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { CreateChargeForm } from "@/components/vault/CreateChargeForm";
@@ -42,7 +43,15 @@ export default function NuevoCobroPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <CreateChargeForm />
+        <Suspense
+          fallback={
+            <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-sm text-[#475569]">
+              Cargando formulario de Bóveda CoDi...
+            </div>
+          }
+        >
+          <CreateChargeForm />
+        </Suspense>
       </div>
     </div>
   );

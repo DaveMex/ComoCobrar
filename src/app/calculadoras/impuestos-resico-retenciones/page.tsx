@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { MxTaxCalculator } from "@/components/calculators/MxTaxCalculator";
+import { serializeJsonLd } from "@/lib/security";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://comocobrar.com";
 const pagePath = "/calculadoras/impuestos-resico-retenciones";
@@ -49,7 +50,7 @@ export default function ImpuestosResicoPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <CalculatorShell
         currentPath={pagePath}

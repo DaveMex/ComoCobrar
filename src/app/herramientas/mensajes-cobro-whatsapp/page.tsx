@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WhatsAppToolShell } from "@/components/tools/WhatsAppToolShell";
 import { WhatsAppMessagesTool } from "@/components/tools/WhatsAppMessagesTool";
+import { serializeJsonLd } from "@/lib/security";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://comocobrar.com";
 const pagePath = "/herramientas/mensajes-cobro-whatsapp";
@@ -54,7 +55,7 @@ export default function MensajesCobroWhatsappPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <WhatsAppToolShell
         currentPath={pagePath}

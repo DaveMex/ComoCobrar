@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getChargeBySlug, isDatabaseConfigured } from "@/lib/db";
+import { getSafeDownloadContentType, isSafePublicHttpsUrl } from "@/lib/security";
 import {
   buildBuiltinDemoDeliverablePdf,
   BUILTIN_DEMO_STORAGE_PATH,
@@ -30,6 +31,12 @@ export async function GET(
     }
 
     if (charge.delivery_type === "url" && charge.target_url) {
+      if (!isSafePublicHttpsUrl(charge.target_url)) {
+        return NextResponse.json(
+          { error: "La URL del entregable no cumple las políticas de seguridad HTTPS." },
+          { status: 400 }
+        );
+      }
       const shouldRedirect = request.nextUrl.searchParams.get("redirect") === "1";
       if (shouldRedirect) {
         return NextResponse.redirect(charge.target_url, { status: 302 });
@@ -53,6 +60,9 @@ export async function GET(
           "Content-Type": "application/pdf",
           "Content-Disposition": 'attachment; filename="Guia-ComoCobrar-CoDi-Demo.pdf"',
           "Cache-Control": "private, no-store",
+          "Content-Security-Policy": "default-src 'none'; sandbox",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "no-referrer",
         },
       });
     }
@@ -70,12 +80,18 @@ export async function GET(
     }
 
     const safeFileName = sanitizeFilename(charge.file_name || "entregable");
+    const safeContentType = getSafeDownloadContentType(
+      charge.file_mime_type || blobResult.blob.contentType
+    );
     return new NextResponse(blobResult.stream, {
       status: 200,
       headers: {
-        "Content-Type": charge.file_mime_type || blobResult.blob.contentType || "application/octet-stream",
+        "Content-Type": safeContentType,
         "Content-Disposition": `attachment; filename="${safeFileName}"`,
         "Cache-Control": "private, no-store",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
       },
     });
   } catch (err) {

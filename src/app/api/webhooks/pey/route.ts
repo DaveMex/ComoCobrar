@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  findChargeForWebhook,
   isDatabaseConfigured,
   markChargeAsPaid,
   recordWebhookEventIdempotent,
 } from "@/lib/db";
 import { isPeyWebhookConfigured, verifyPeyWebhookSignature } from "@/lib/pey";
 import { parsePeyPaymentWebhook } from "@/lib/pey-parser";
+import { isWebhookAmountAcceptable } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,13 +42,32 @@ export async function POST(request: NextRequest) {
     }
 
     if (parsed.isPaymentReceived) {
-      await markChargeAsPaid({
+      const targetCharge = await findChargeForWebhook({
         peyChargeId: parsed.peyChargeId,
         metadataSlug: parsed.metadataSlug,
         metadataChargeId: parsed.metadataChargeId,
-        transactionId: parsed.transactionId,
-        paidAtIso: parsed.paidAtIso,
       });
+
+      if (targetCharge) {
+        const expectedAmountMxn = Number(targetCharge.amount_mxn);
+        if (!isWebhookAmountAcceptable(parsed.amount, expectedAmountMxn)) {
+          console.warn(
+            `Monto de webhook Pey menor al esperado en ${targetCharge.slug}: recibido=${parsed.amount}, esperado=${expectedAmountMxn}`
+          );
+          return NextResponse.json(
+            { ok: true, ignored: "amount_mismatch" },
+            { status: 200 }
+          );
+        }
+
+        await markChargeAsPaid({
+          peyChargeId: parsed.peyChargeId,
+          metadataSlug: parsed.metadataSlug,
+          metadataChargeId: parsed.metadataChargeId,
+          transactionId: parsed.transactionId,
+          paidAtIso: parsed.paidAtIso,
+        });
+      }
     }
 
     return NextResponse.json({ ok: true }, { status: 200 });

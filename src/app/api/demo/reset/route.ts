@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createChargeRecord, isDatabaseConfigured } from "@/lib/db";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
   buildBuiltinDemoDeliverablePdf,
   BUILTIN_DEMO_STORAGE_PATH,
@@ -7,8 +8,17 @@ import {
   generateSlug,
 } from "@/lib/vault";
 
-export async function POST() {
+export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request.headers);
+    const rate = checkRateLimit(`demo-reset:${ip}`, 10, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Demasiadas instancias demo generadas. Espera unos segundos." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
     if (!isDatabaseConfigured()) {
       return NextResponse.json(
         {

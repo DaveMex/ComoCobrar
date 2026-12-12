@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getChargeBySlug, isDatabaseConfigured, updateChargePeyAttempt } from "@/lib/db";
 import { createPeyCodiPush, createPeyCodiQr, isPeyConfigured } from "@/lib/pey";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { generateNumRef } from "@/lib/vault";
 import { toPublicChargeView } from "@/lib/vault-types";
 
@@ -9,6 +10,15 @@ export async function POST(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
+    const ip = getClientIp(request.headers);
+    const rate = checkRateLimit(`pay:${ip}`, 12, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Demasiados intentos de cobro seguidos. Espera unos segundos." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
     if (!isDatabaseConfigured()) {
       return NextResponse.json(
         { error: "Base de datos Neon Postgres no configurada." },
@@ -44,6 +54,31 @@ export async function POST(
     } | null;
 
     const method = body?.method === "push" ? "push" : "qr";
+    const expiresAtMs = charge.pey_expires_at ? new Date(charge.pey_expires_at).getTime() : 0;
+    const msLeft = expiresAtMs - Date.now();
+
+    // Reutilizar QR vigente si aún tiene más de 60 segundos de vida
+    if (
+      method === "qr" &&
+      charge.pey_payment_method === "qr" &&
+      charge.pey_qr_image &&
+      msLeft > 60_000
+    ) {
+      return NextResponse.json({
+        alreadyPaid: false,
+        reused: true,
+        charge: toPublicChargeView(charge),
+      });
+    }
+
+    // Cooldown por slug para evitar Push bombing o regeneración en ráfaga (< 30s)
+    if (charge.pey_charge_id && msLeft > 570_000) {
+      return NextResponse.json(
+        { error: "Ya enviamos una solicitud CoDi recientemente. Espera 30 segundos antes de reintentar." },
+        { status: 429, headers: { "Retry-After": "30" } }
+      );
+    }
+
     const amountMxn = Number(charge.amount_mxn);
     const numRef = charge.pey_num_ref || generateNumRef();
     const metadata = {
@@ -110,8 +145,9 @@ export async function POST(
     });
   } catch (err) {
     console.error("Error en POST /api/charges/[slug]/pay:", err);
-    const message =
-      err instanceof Error ? err.message : "No se pudo generar el cobro CoDi en Pey.";
-    return NextResponse.json({ error: message }, { status: 502 });
+    return NextResponse.json(
+      { error: "No fue posible conectar con el servicio CoDi en este momento. Intenta en unos segundos." },
+      { status: 502 }
+    );
   }
 }

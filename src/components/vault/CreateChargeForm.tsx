@@ -2,6 +2,7 @@
 
 import React, { useId, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   Check,
@@ -32,11 +33,26 @@ const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
 
 export function CreateChargeForm() {
   const baseId = useId();
-  const [title, setTitle] = useState("");
+  const searchParams = useSearchParams();
+
+  const initialTitle = useMemo(() => {
+    const raw = searchParams.get("concepto")?.trim() ?? "";
+    return raw.slice(0, 140);
+  }, [searchParams]);
+
+  const initialAmount = useMemo(() => {
+    const raw = searchParams.get("monto")?.replace(/,/g, "").trim() ?? "";
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed > 0 && parsed <= 1_000_000
+      ? String(Math.round(parsed * 100) / 100)
+      : "1500";
+  }, [searchParams]);
+
+  const [title, setTitle] = useState(initialTitle);
   const [creatorName, setCreatorName] = useState("");
   const [creatorEmail, setCreatorEmail] = useState("");
   const [description, setDescription] = useState("");
-  const [amountRaw, setAmountRaw] = useState("1500");
+  const [amountRaw, setAmountRaw] = useState(initialAmount);
 
   // Calculadora fiscal integrada opcional
   const [useTaxCalculator, setUseTaxCalculator] = useState(false);

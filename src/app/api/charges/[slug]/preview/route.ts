@@ -22,11 +22,17 @@ export async function GET(
       return NextResponse.json({ error: "Vista previa no encontrada." }, { status: 404 });
     }
 
+    const verifiedContentType =
+      blobResult.blob.contentType === "image/png" ? "image/png" : "image/webp";
+
     return new NextResponse(blobResult.stream, {
       status: 200,
       headers: {
-        "Content-Type": blobResult.blob.contentType || "image/webp",
+        "Content-Type": verifiedContentType,
         "Cache-Control": "public, max-age=300",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "same-origin",
       },
     });
   } catch (err) {

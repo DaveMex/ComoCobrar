@@ -15,6 +15,7 @@ import { GuideEmbeddedTool } from "@/components/guides/GuideEmbeddedTool";
 import { XiknalIcon } from "@/components/XiknalIcon";
 import { buildCotizaGratisUrl, buildXiknalUrl, getHandoffMode } from "@/lib/ecosystem";
 import { getAllGuideSlugs, getGuideBySlug } from "@/lib/guides/catalog";
+import { serializeJsonLd } from "@/lib/security";
 
 export const dynamicParams = false;
 
@@ -133,7 +134,7 @@ export default async function GuidePage({
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       {/* Cabecera de Guía */}

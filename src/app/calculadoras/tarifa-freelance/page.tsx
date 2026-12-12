@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { FreelanceRateCalculator } from "@/components/calculators/FreelanceRateCalculator";
+import { serializeJsonLd } from "@/lib/security";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://comocobrar.com";
 const pagePath = "/calculadoras/tarifa-freelance";
@@ -49,7 +50,7 @@ export default function TarifaFreelancePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <CalculatorShell
         currentPath={pagePath}

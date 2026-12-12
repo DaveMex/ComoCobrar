@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createChargeRecord, isDatabaseConfigured } from "@/lib/db";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import {
+  detectSafePreviewMime,
+  isSafePublicHttpsUrl,
+  isValidEmailFormat,
+} from "@/lib/security";
 import {
   generateManageToken,
   generateSlug,
@@ -53,17 +59,25 @@ function parseTaxBreakdown(raw: unknown): TaxBreakdownSnapshot | null {
   };
 }
 
-function isValidHttpUrl(raw: string): boolean {
-  try {
-    const parsed = new URL(raw);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request.headers);
+    const rate = checkRateLimit(`charges:${ip}`, 15, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Demasiadas solicitudes. Espera unos segundos antes de crear otro cobro." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+      );
+    }
+
+    const rawContentLength = Number(request.headers.get("content-length") ?? 0);
+    if (Number.isFinite(rawContentLength) && rawContentLength > 6_500_000) {
+      return NextResponse.json(
+        { error: "La carga útil supera el tamaño máximo permitido (4 MB por archivo)." },
+        { status: 413 }
+      );
+    }
+
     if (!isDatabaseConfigured()) {
       return NextResponse.json(
         {
@@ -139,6 +153,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (creatorEmail && !isValidEmailFormat(creatorEmail)) {
+      return NextResponse.json(
+        { error: "El formato de correo electrónico del creador no es válido." },
+        { status: 400 }
+      );
+    }
+
     amountMxn = Math.round(amountMxn * 100) / 100;
     if (!Number.isFinite(amountMxn) || amountMxn <= 0 || amountMxn > 1_000_000) {
       return NextResponse.json(
@@ -157,9 +178,9 @@ export async function POST(request: NextRequest) {
     let fileSizeBytes: number | null = null;
 
     if (deliveryType === "url") {
-      if (!targetUrl || !isValidHttpUrl(targetUrl)) {
+      if (!targetUrl || !isSafePublicHttpsUrl(targetUrl)) {
         return NextResponse.json(
-          { error: "Ingresa una URL privada válida (https://...) para entregar." },
+          { error: "Ingresa una URL pública HTTPS válida (https://...) sin IPs privadas." },
           { status: 400 }
         );
       }
@@ -202,11 +223,14 @@ export async function POST(request: NextRequest) {
 
       if (previewFile && previewFile.size <= 1_500_000) {
         const previewBuffer = Buffer.from(await previewFile.arrayBuffer());
-        previewStoragePath = await uploadWatermarkedPreview(
-          slug,
-          previewBuffer,
-          previewFile.type || "image/webp"
-        );
+        const verifiedPreviewMime = detectSafePreviewMime(previewBuffer);
+        if (verifiedPreviewMime) {
+          previewStoragePath = await uploadWatermarkedPreview(
+            slug,
+            previewBuffer,
+            verifiedPreviewMime
+          );
+        }
       }
     }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChargeVaultClient } from "@/components/vault/ChargeVaultClient";
 import { getChargeBySlug, isDatabaseConfigured } from "@/lib/db";
+import { timingSafeEqualStrings } from "@/lib/security";
 import { toPublicChargeView } from "@/lib/vault-types";
 
 export const dynamic = "force-dynamic";
@@ -62,7 +63,7 @@ export default async function ChargePage({
   }
 
   const publicCharge = toPublicChargeView(charge);
-  const isManageView = Boolean(key && key === charge.manage_token);
+  const isManageView = Boolean(key && timingSafeEqualStrings(key, charge.manage_token));
 
   return <ChargeVaultClient initialCharge={publicCharge} isManageView={isManageView} />;
 }

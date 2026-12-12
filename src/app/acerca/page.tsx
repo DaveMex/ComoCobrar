@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, ExternalLink, ShieldCheck } from "lucide-react";
 import { XiknalIcon } from "@/components/XiknalIcon";
 import { buildCotizaGratisUrl, buildXiknalUrl } from "@/lib/ecosystem";
+import { serializeJsonLd } from "@/lib/security";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://comocobrar.com").replace(/\/$/, "");
 
@@ -46,7 +47,7 @@ export default function AcercaPage() {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <div className="mb-8">

@@ -163,6 +163,43 @@ export async function recordWebhookEventIdempotent(input: {
   return { isDuplicate: rows.length === 0 };
 }
 
+export async function findChargeForWebhook(input: {
+  peyChargeId: string | null;
+  metadataSlug: string | null;
+  metadataChargeId: string | null;
+}): Promise<ChargeRow | null> {
+  const sql = getSql();
+
+  if (input.peyChargeId) {
+    const byPeyId = (await sql`
+      SELECT * FROM public.charges
+      WHERE pey_charge_id = ${input.peyChargeId}
+      LIMIT 1
+    `) as ChargeRow[];
+    if (byPeyId[0]) return byPeyId[0];
+  }
+
+  if (input.metadataSlug) {
+    const bySlug = (await sql`
+      SELECT * FROM public.charges
+      WHERE slug = ${input.metadataSlug}
+      LIMIT 1
+    `) as ChargeRow[];
+    if (bySlug[0]) return bySlug[0];
+  }
+
+  if (input.metadataChargeId) {
+    const byId = (await sql`
+      SELECT * FROM public.charges
+      WHERE id = ${input.metadataChargeId}::uuid
+      LIMIT 1
+    `) as ChargeRow[];
+    if (byId[0]) return byId[0];
+  }
+
+  return null;
+}
+
 export async function markChargeAsPaid(input: {
   peyChargeId: string | null;
   metadataSlug: string | null;
