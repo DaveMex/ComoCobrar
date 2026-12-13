@@ -132,8 +132,13 @@ export function isWebhookAmountAcceptable(
   paidAmount: number | null,
   expectedAmountMxn: number
 ): boolean {
-  if (paidAmount === null) return true;
-  if (!Number.isFinite(paidAmount) || !Number.isFinite(expectedAmountMxn)) {
+  if (
+    paidAmount === null ||
+    !Number.isFinite(paidAmount) ||
+    paidAmount <= 0 ||
+    !Number.isFinite(expectedAmountMxn) ||
+    expectedAmountMxn <= 0
+  ) {
     return false;
   }
   return paidAmount >= expectedAmountMxn - 0.01;

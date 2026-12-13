@@ -62,7 +62,10 @@ describe("Seguridad y Endurecimiento — ComoCobrar.com", () => {
     assert.equal(isWebhookAmountAcceptable(100, 100), true);
     assert.equal(isWebhookAmountAcceptable(99.99, 100), true);
     assert.equal(isWebhookAmountAcceptable(1, 1000), false);
-    assert.equal(isWebhookAmountAcceptable(null, 1000), true);
+    assert.equal(isWebhookAmountAcceptable(null, 1000), false);
+    assert.equal(isWebhookAmountAcceptable(0, 1000), false);
+    assert.equal(isWebhookAmountAcceptable(Number.NaN, 1000), false);
+    assert.equal(isWebhookAmountAcceptable(100, 0), false);
   });
 
   it("checkRateLimit aplica tope por clave dentro de la ventana temporal", () => {
