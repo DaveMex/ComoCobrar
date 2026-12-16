@@ -10,6 +10,7 @@ import {
   FolderLock,
   Layers,
   MessageSquare,
+  PlayCircle,
   Presentation,
   Server,
   ShieldCheck,
@@ -66,6 +67,15 @@ export default function DemoPage() {
               automática de un entregable digital, junto con la arquitectura técnica y el encaje
               dentro del ecosistema Xiknal.
             </p>
+            <div className="pt-1">
+              <a
+                href="#video-demo"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0D1117] transition-colors hover:border-[#0D1117]"
+              >
+                <PlayCircle className="h-3.5 w-3.5 text-[#e73f11]" aria-hidden="true" />
+                <span>Ver video demo (pago real CoDi + desbloqueo)</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -81,6 +91,73 @@ export default function DemoPage() {
             titular ante Banxico.
           </p>
         </div>
+
+        {/* Video Demo nativo en CDN de Vercel */}
+        <section
+          id="video-demo"
+          aria-labelledby="video-demo-heading"
+          className="space-y-5 rounded-lg border border-[#CBD5E1] bg-white p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#CBD5E1] pb-4">
+            <div className="space-y-1">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#e73f11]">
+                Recorrido en Video // Pago Real CoDi
+              </span>
+              <h2
+                id="video-demo-heading"
+                className="text-xl font-bold tracking-tight text-[#0D1117] sm:text-2xl"
+              >
+                Video Demo: Cobro CoDi y Desbloqueo Automático
+              </h2>
+            </div>
+            <a
+              href="/media/comocobrar-demo-codi.mp4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 font-mono text-xs font-semibold text-[#0D1117] transition-colors hover:border-[#0D1117]"
+            >
+              <span>Abrir MP4</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="overflow-hidden rounded-md border border-[#CBD5E1] bg-[#0D1117]">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              className="aspect-video w-full bg-[#0D1117]"
+            >
+              <source src="/media/comocobrar-demo-codi.mp4#t=0.5" type="video/mp4" />
+              Tu navegador no soporta reproducción de video HTML5. Puedes{" "}
+              <a href="/media/comocobrar-demo-codi.mp4" className="underline">
+                descargar el video demo aquí
+              </a>
+              .
+            </video>
+          </div>
+
+          <div className="grid gap-3 text-xs text-[#475569] sm:grid-cols-3">
+            <div className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-3">
+              <strong className="block font-mono text-[11px] uppercase text-[#0D1117]">
+                1. Entrega protegida (HTTP 403)
+              </strong>
+              <span>El archivo permanece bloqueado en el servidor antes de confirmar el pago.</span>
+            </div>
+            <div className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-3">
+              <strong className="block font-mono text-[11px] uppercase text-[#0D1117]">
+                2. Escaneo CoDi de $1.00 MXN
+              </strong>
+              <span>Pago real desde app bancaria mexicana contra la API en producción de Pey.</span>
+            </div>
+            <div className="rounded-md border border-[#a7f3d0] bg-[#ecfdf5]/70 p-3 text-[#065f46]">
+              <strong className="block font-mono text-[11px] uppercase">
+                3. Desbloqueo en vivo por webhook
+              </strong>
+              <span>Confirmación criptográfica y descarga habilitada al instante sin recargar.</span>
+            </div>
+          </div>
+        </section>
 
         {/* Sección 1: Ruta de evaluación en 2 minutos + Impacto económico */}
         <section
