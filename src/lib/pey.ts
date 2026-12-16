@@ -1,6 +1,8 @@
 import QRCode from "qrcode";
 import { Webhook } from "standardwebhooks";
-import { sanitizeCodiConcept } from "./pey-parser.ts";
+import { extractPeyErrorMessage, sanitizeCodiConcept } from "./pey-parser.ts";
+
+export { extractPeyErrorMessage };
 
 const DEFAULT_PEY_API_URL = "https://api.pey.mx";
 const DEFAULT_EXPIRATION_SECONDS = 600; // 10 minutos (mínimo permitido en CoDi Pey: 360s)
@@ -85,11 +87,9 @@ export async function createPeyCodiQr(params: CreateCodiQrParams): Promise<Creat
   }
 
   if (!response.ok) {
-    const errMsg =
-      (typeof json.message === "string" && json.message) ||
-      (typeof json.error === "string" && json.error) ||
-      `Error HTTP ${response.status} al crear QR CoDi en Pey.`;
-    throw new Error(errMsg);
+    throw new Error(
+      extractPeyErrorMessage(json, `Error HTTP ${response.status} al crear QR CoDi en Pey.`)
+    );
   }
 
   const peyChargeId =
@@ -181,11 +181,12 @@ export async function createPeyCodiPush(
   }
 
   if (!response.ok) {
-    const errMsg =
-      (typeof json.message === "string" && json.message) ||
-      (typeof json.error === "string" && json.error) ||
-      `Error HTTP ${response.status} al enviar notificación Push CoDi en Pey.`;
-    throw new Error(errMsg);
+    throw new Error(
+      extractPeyErrorMessage(
+        json,
+        `Error HTTP ${response.status} al enviar notificación Push CoDi en Pey.`
+      )
+    );
   }
 
   const peyChargeId =

@@ -102,3 +102,27 @@ export function parsePeyPaymentWebhook(rawPayload: unknown): ParsedPeyWebhook {
     paidAtIso,
   };
 }
+
+/**
+ * Extrae el mensaje de error legible desde respuestas JSON planas o anidadas de la API de Pey.
+ */
+export function extractPeyErrorMessage(json: Record<string, unknown>, fallback: string): string {
+  if (typeof json.message === "string" && json.message.trim()) {
+    return json.message.trim();
+  }
+
+  if (typeof json.error === "string" && json.error.trim()) {
+    return json.error.trim();
+  }
+
+  if (json.error && typeof json.error === "object" && !Array.isArray(json.error)) {
+    const nested = json.error as Record<string, unknown>;
+    const msg = typeof nested.message === "string" ? nested.message.trim() : "";
+    const type = typeof nested.type === "string" ? nested.type.trim() : "";
+    if (msg) {
+      return type ? `[${type}] ${msg}` : msg;
+    }
+  }
+
+  return fallback;
+}

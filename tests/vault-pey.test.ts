@@ -1,7 +1,11 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { toPublicChargeView, type ChargeRow } from "../src/lib/vault-types.ts";
-import { parsePeyPaymentWebhook, sanitizeCodiConcept } from "../src/lib/pey-parser.ts";
+import {
+  extractPeyErrorMessage,
+  parsePeyPaymentWebhook,
+  sanitizeCodiConcept,
+} from "../src/lib/pey-parser.ts";
 
 describe("Bóveda CoDi & Parser Pey — ComoCobrar.com", () => {
   it("toPublicChargeView oculta storage_path, target_url y manage_token antes y después del pago", () => {
@@ -98,5 +102,33 @@ describe("Bóveda CoDi & Parser Pey — ComoCobrar.com", () => {
     assert.equal(pnEvent.isPaymentReceived, true);
     assert.equal(pnEvent.peyChargeId, "01HXYZPN999");
     assert.equal(pnEvent.transactionId, "01HXYZTXN888");
+  });
+
+  it("extractPeyErrorMessage extrae errores anidados, planos y fallback", () => {
+    assert.equal(
+      extractPeyErrorMessage(
+        {
+          error: {
+            message: "API key does not have CoDi enabled",
+            type: "INVALID_STATE",
+            requestId: "req_123",
+          },
+        },
+        "fallback"
+      ),
+      "[INVALID_STATE] API key does not have CoDi enabled"
+    );
+
+    assert.equal(
+      extractPeyErrorMessage({ error: "Solicitud inválida" }, "fallback"),
+      "Solicitud inválida"
+    );
+
+    assert.equal(
+      extractPeyErrorMessage({ message: "Timeout interno" }, "fallback"),
+      "Timeout interno"
+    );
+
+    assert.equal(extractPeyErrorMessage({}, "fallback"), "fallback");
   });
 });
